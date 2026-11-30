@@ -70,9 +70,9 @@ function ensureWorld() {
 }
 function ensureJobs() {
   var seeds = [
-    { code: "courier", title: "Kurye", description: "Şehir içindeki teslimat noktasına ulaş.", reward: 250 },
-    { code: "taxi", title: "Taksi Şoförü", description: "Yolcu taşıma görevini tamamla.", reward: 350 },
-    { code: "mechanic", title: "Tamirci", description: "Sanayi bölgesindeki servis görevini tamamla.", reward: 300 }
+    { code: "courier", title: "Kurye", description: "Merkezdeki teslimat noktasına ulaş.", reward: 250, target: { x: 0, z: 32 } },
+    { code: "taxi", title: "Taksi Şoförü", description: "Doğu bölgesindeki yolcu noktasına ulaş.", reward: 350, target: { x: 110, z: 0 } },
+    { code: "mechanic", title: "Tamirci", description: "Sanayi servis noktasına ulaş.", reward: 300, target: { x: -110, z: 55 } }
   ];
   return Promise.all(seeds.map(function(seed) {
     var q = new Parse.Query(GAME.job);
@@ -207,6 +207,13 @@ Parse.Cloud.define("completeGameJob", function(request) {
     progressQuery.equalTo("owner", user);
     progressQuery.equalTo("jobCode", code);
     return progressQuery.first({ useMasterKey: true }).then(function(progress) {
+      return findByUser(GAME.state, user).then(function(stateRecord) {
+        var pos = stateRecord && stateRecord.get("position");
+        var target = job.get("target") || {};
+        if (!pos || Math.hypot((pos.x || 0) - (target.x || 0), (pos.z || 0) - (target.z || 0)) > 7) {
+          throw new Parse.Error(141, "Görev noktasına ulaşmalısın.");
+        }
+      }).then(function() {
       if (progress && progress.get("completed")) throw new Parse.Error(141, "Bu görev zaten tamamlandı.");
       if (!progress) {
         progress = new Parse.Object(GAME.progress);
@@ -224,6 +231,7 @@ Parse.Cloud.define("completeGameJob", function(request) {
             return { ok: true, reward: job.get("reward"), credits: profile.get("credits") };
           });
         });
+      });
       });
     });
   });
