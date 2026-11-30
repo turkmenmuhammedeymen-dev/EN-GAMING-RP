@@ -2,30 +2,36 @@
 
 ## Phase 0 — Foundation
 - [x] Create project brief, architecture and setup instructions
-- [x] Add first PlayCanvas bootstrap prototype
+- [x] Add first PlayCanvas bootstrap prototype (source committed; editor run not verified)
 - [ ] Import script into the PlayCanvas Editor
 - [ ] Confirm the scene launches without console errors
 
 ## Phase 1 — Vertical slice
-- [ ] Character controller with proper collision and slope handling
-- [ ] Camera collision and touch input polish
-- [ ] One detailed but small city district
-- [ ] Interaction prompt and one complete roleplay activity
-- [ ] Save/load local prototype settings (no sensitive data)
+- [x] Add an experimental AABB collision controller (not integrated or tested in scene)
+- [x] Add an arcade vehicle controller prototype (not integrated or tested in scene)
+- [x] Add an NPC patrol/interaction prototype (not integrated or tested in scene)
+- [ ] Integrate one movement controller and validate collisions in PlayCanvas
+- [ ] Add camera collision and polish touch controls
+- [ ] Build one detailed small city district
+- [ ] Complete one roleplay activity
+- [ ] Add and test local prototype save/load
 
 ## Phase 2 — World systems
-- [ ] District streaming and spawn management
-- [ ] Optimized buildings, roads, props and lighting
-- [ ] NPC navigation and simple schedules
-- [ ] Vehicle controller and traffic prototype
-- [ ] Audio zones and accessibility settings
+- [x] Add distance-based district visibility prototype (not asset streaming; not tested)
+- [ ] Implement actual asset streaming, spawn management and memory budgets
+- [ ] Optimize buildings, roads, props and lighting
+- [ ] Add NPC navigation, schedules and tested interactions
+- [ ] Add vehicle physics, entry/exit, traffic and collision tests
+- [ ] Add audio zones and accessibility settings
 
 ## Phase 3 — Online foundation
-- [ ] Choose and deploy a suitable game server
-- [ ] Authentication and session lifecycle
-- [ ] Server-authoritative movement and interaction validation
-- [ ] Persistence, backups, moderation and reporting
-- [ ] Load, latency, reconnect and abuse testing
+- [x] Add a minimal authoritative WebSocket movement server source prototype (not deployed or client-connected)
+- [ ] Connect PlayCanvas client to the server
+- [ ] Deploy behind HTTPS/WSS
+- [ ] Add authentication and session lifecycle
+- [ ] Add persistent profiles and validated character state
+- [ ] Add moderation, reporting, rate limits and backups
+- [ ] Run load, latency, reconnect and abuse tests
 
 ## Phase 4 — Production readiness
 - [ ] Android browser performance pass
@@ -34,4 +40,4 @@
 - [ ] Closed playtest and bug triage
 - [ ] Public release only after stability checks
 
-**Rule:** a checkbox is completed only after the feature exists and has been tested. Plans are not implementation.
+**Status rule:** a source file is not a finished game feature. A checkbox for integration, deployment or testing is completed only after that exact work has been performed and verified.
