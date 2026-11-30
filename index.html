@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101923"><title>EN GAMING RP</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;color:#fff;font-family:Arial,sans-serif}#application{width:100%;height:100%;display:block;touch-action:none}#brand{position:fixed;top:14px;left:16px;z-index:5;text-shadow:0 2px 8px #000;pointer-events:none}#brand strong{font-size:19px;letter-spacing:2px}#brand small{display:block;color:#d5e1eb;margin-top:4px}#status{position:fixed;right:14px;top:14px;z-index:6;background:#0c1722cc;border:1px solid #ffffff25;border-radius:10px;padding:9px 12px;font-size:12px}#panel{position:fixed;left:14px;bottom:14px;z-index:6;background:#0c1722dd;border:1px solid #ffffff25;border-radius:12px;padding:10px;max-width:min(360px,calc(100vw - 28px));font-size:12px}#panel button,#chat button{background:#1d6b9c;color:#fff;border:0;border-radius:8px;padding:8px 10px;margin:3px;cursor:pointer}#chat{position:fixed;right:14px;bottom:14px;z-index:6;width:min(300px,45vw);background:#0c1722dd;border:1px solid #ffffff25;border-radius:12px;padding:9px}#messages{height:100px;overflow:auto;font-size:11px;color:#d9e6ef}#chat input{width:65%;padding:8px;border-radius:7px;border:1px solid #456;background:#152535;color:#fff}#touch{position:fixed;right:18px;bottom:150px;z-index:7;display:grid;grid-template-columns:48px 48px 48px;gap:5px}#touch button{height:44px;border:1px solid #ffffff66;border-radius:10px;background:#142638bb;color:white;font-size:18px;touch-action:none}#touch .empty{visibility:hidden}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#101923;z-index:20;font-size:14px;color:#d7e7f4} @media(max-width:650px){#chat{display:none}#panel{max-width:220px}#touch{bottom:125px}}
+</style>
+</head>
+<body>
+<div id="loading">EN GAMING RP yükleniyor…</div>
+<canvas id="application"></canvas>
+<div id="brand"><strong>EN GAMING RP</strong><small>Şehir yaşamı · Tarayıcı prototipi</small></div>
+<div id="status">Sunucu: bağlanıyor…</div>
+<div id="panel"><b>Kontroller</b><br>WASD / ok tuşları: yürü · E: araca bin/in · F: NPC ile konuş<br><span id="task">Görev: Şehri keşfet.</span><br><button id="job">Görevi tamamla (demo)</button></div>
+<div id="chat"><div id="messages">Sohbet yükleniyor…</div><input id="chatInput" maxlength="180" placeholder="Mesaj yaz…"><button id="sendChat">Gönder</button></div>
+<div id="touch">
+<button class="empty"></button><button data-key="forward">▲</button><button class="empty"></button>
+<button data-key="left">◀</button><button data-key="back">▼</button><button data-key="right">▶</button>
+</div>
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js"></script>
+<script src="https://npmcdn.com/parse@4.3.0/dist/parse.min.js"></script>
+<script src="./config/back4app.js"></script>
+<script>
+(function(){
+'use strict';
+var statusEl=document.getElementById('status'), loading=document.getElementById('loading');
+var cfg=window.EN_GAMING_RP_CONFIG, sessionReady=false, playerId=null, lastSave=0, lastChat=0;
+var keys=Object.create(null), player, camera, car, npc, app, driving=false, speed=8, yaw=0;
+function status(t){statusEl.textContent=t;}
+function cloud(name,params){return Parse.Cloud.run(name,params||{});}
+function initBackend(){
+ if(!cfg||!window.Parse){status('Sunucu: SDK yüklenemedi');return Promise.resolve();}
+ Parse.initialize(cfg.appId,cfg.javascriptKey); Parse.serverURL=cfg.serverURL;
+ return Parse.User.currentAsync().then(function(u){return u||Parse.AnonymousUtils.logIn();})
+ .then(function(u){playerId=u.id;sessionReady=true;return cloud('gameBootstrap');})
+ .then(function(data){status('Sunucu: bağlı · '+data.profile.displayName);document.getElementById('task').textContent='Görev: '+data.jobs.map(function(j){return j.title;}).join(' / ');return refreshChat();})
+ .catch(function(e){status('Sunucu: bağlantı bekleniyor');console.warn('Back4App:',e);});
+}
+function mat(r,g,b){var m=new pc.StandardMaterial();m.diffuse=new pc.Color(r,g,b);m.roughness=.82;m.update();return m;}
+function box(name,x,y,z,sx,sy,sz,material){
+ var e=new pc.Entity(name);e.addComponent('render',{type:'box'});e.render.material=material;e.setLocalScale(sx,sy,sz);e.setPosition(x,y,z);app.root.addChild(e);return e;
+}
+function build(){
+ app=new pc.Application(document.getElementById('application'),{mouse:new pc.Mouse(document.getElementById('application')),keyboard:new pc.Keyboard(window),graphicsDeviceOptions:{alpha:false,antialias:true,deviceTypes:['webgl2','webgl']}});
+ app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);app.setCanvasResolution(pc.RESOLUTION_AUTO);window.addEventListener('resize',function(){app.resizeCanvas();});
+ app.scene.ambientLight=new pc.Color(.45,.5,.58);
+ var ground=mat(.17,.24,.21), road=mat(.075,.085,.1), concrete=mat(.43,.46,.49), glass=mat(.12,.27,.36), white=mat(.82,.82,.75), green=mat(.13,.48,.3), blue=mat(.12,.42,.72), red=mat(.65,.16,.12);
+ box('Ground',0,-.4,0,600,.5,600,ground);
+ for(var i=-4;i<=4;i++){box('RoadX'+i,0,-.08,i*55,600,.12,13,road);box('RoadZ'+i,i*55,-.08,0,13,.12,600,road);}
+ for(var x=-4;x<=4;x++)for(var z=-4;z<=4;z++){
+  if(Math.abs(x)<1&&Math.abs(z)<1)continue;
+  var h=12+((x*x+z*z+Math.abs(x*7+z*11))%5)*5;
+  box('Building_'+x+'_'+z,x*55+((x%2)*9),h/2,z*55+((z%2)*8),25,h,25,((x+z)&1)?glass:concrete);
+  box('Roof_'+x+'_'+z,x*55+((x%2)*9),h+.15,z*55+((z%2)*8),25.5,.3,25.5,white);
+ }
+ for(var n=-270;n<=270;n+=55){box('LaneX'+n,n,.005,0,.25,.025,8,white);box('LaneZ'+n,0,.006,n,8,.025,.25,white);}
+ var sun=new pc.Entity('Sun');sun.addComponent('light',{type:'directional',color:new pc.Color(1,.93,.8),intensity:1.3,castShadows:true});sun.setEulerAngles(45,35,0);app.root.addChild(sun);
+ player=new pc.Entity('Player');player.addComponent('render',{type:'capsule'});player.render.material=blue;player.setLocalScale(.9,1.8,.9);player.setPosition(0,1,18);app.root.addChild(player);
+ camera=new pc.Entity('Camera');camera.addComponent('camera',{clearColor:new pc.Color(.42,.62,.78),farClip:900});app.root.addChild(camera);
+ car=new pc.Entity('StarterCar');car.addComponent('render',{type:'box'});car.render.material=red;car.setLocalScale(2,1,4);car.setPosition(7,.65,18);app.root.addChild(car);
+ var roof=box('CarRoof',7,1.35,18,1.65,.55,1.9,glass);car.__roof=roof;
+ npc=new pc.Entity('CityGuide');npc.addComponent('render',{type:'capsule'});npc.render.material=green;npc.setLocalScale(.8,1.7,.8);npc.setPosition(-5,1,18);app.root.addChild(npc);
+ camera.setPosition(0,5,28);camera.lookAt(0,1,18);
+ app.on('update',update);app.start();loading.style.display='none';
+}
+function update(dt){
+ var f=(keys.KeyW||keys.ArrowUp||keys.forward)?1:0,b=(keys.KeyS||keys.ArrowDown||keys.back)?1:0,l=(keys.KeyA||keys.ArrowLeft||keys.left)?1:0,r=(keys.KeyD||keys.ArrowRight||keys.right)?1:0;
+ var dx=r-l,dz=b-f,len=Math.hypot(dx,dz);
+ if(len){dx/=len;dz/=len;var p=player.getPosition();var v=driving?17:8;p.x+=dx*v*dt;p.z+=dz*v*dt;p.x=Math.max(-285,Math.min(285,p.x));p.z=Math.max(-285,Math.min(285,p.z));player.setPosition(p);yaw=Math.atan2(dx,dz)*180/Math.PI;player.setEulerAngles(0,yaw,0);if(driving){car.setPosition(p.x,.65,p.z);car.setEulerAngles(0,yaw,0);car.__roof.setPosition(p.x,p.y+.35,p.z);}}
+ var p2=player.getPosition(),target=new pc.Vec3(p2.x+Math.sin(yaw*Math.PI/180)*-9, p2.y+5.3,p2.z+Math.cos(yaw*Math.PI/180)*-9),cp=camera.getPosition();cp.lerp(cp,target,1-Math.pow(.001,dt));camera.setPosition(cp);camera.lookAt(p2.x,p2.y+1,p2.z);
+ if(sessionReady&&Date.now()-lastSave>1800){lastSave=Date.now();cloud('savePlayerState',{position:{x:p2.x,y:p2.y,z:p2.z},yaw:yaw,vehicleMode:driving}).catch(function(){});}
+}
+function interact(){
+ var p=player.getPosition(),np=npc.getPosition(),cp=car.getPosition();
+ if(Math.hypot(p.x-cp.x,p.z-cp.z)<6){driving=!driving;document.getElementById('task').textContent=driving?'Araç modu: E ile in.':'Araçtan indin.';return;}
+ if(Math.hypot(p.x-np.x,p.z-np.z)<7){document.getElementById('task').textContent='NPC: Merhaba! Şehrin merkezindesin. Kurye, taksi ve tamirci görevleri yakında.';return;}
+ document.getElementById('task').textContent='Yakında etkileşim yok.';
+}
+window.addEventListener('keydown',function(e){keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)interact();if(e.code==='KeyF'&&!e.repeat)interact();});
+window.addEventListener('keyup',function(e){keys[e.code]=false;});
+document.querySelectorAll('#touch button[data-key]').forEach(function(btn){var k=btn.dataset.key;btn.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=true;});['pointerup','pointercancel','pointerleave'].forEach(function(ev){btn.addEventListener(ev,function(){keys[k]=false;});});});
+document.getElementById('job').onclick=function(){if(!sessionReady){document.getElementById('task').textContent='Görev için Back4App bağlantısı gerekli.';return;}cloud('completeGameJob',{code:'courier'}).then(function(r){document.getElementById('task').textContent='Görev tamamlandı · +'+r.reward+' kredi';}).catch(function(e){document.getElementById('task').textContent=e.message||'Görev tamamlanamadı.';});};
+function refreshChat(){return cloud('getGameChat').then(function(rows){var el=document.getElementById('messages');el.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.textContent=r.name+': '+r.message;el.appendChild(d);});el.scrollTop=el.scrollHeight;}).catch(function(){});}
+document.getElementById('sendChat').onclick=function(){var input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg||!sessionReady)return;cloud('sendGameChat',{message:msg}).then(function(){input.value='';return refreshChat();}).catch(function(e){status(e.message||'Mesaj gönderilemedi');});};
+setInterval(function(){if(sessionReady)refreshChat();},7000);
+initBackend();try{build();}catch(e){loading.textContent='Oyun motoru başlatılamadı: '+e.message;console.error(e);}
+})();
+</script>
+</body></html>
