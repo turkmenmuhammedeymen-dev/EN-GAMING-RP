@@ -3,14 +3,17 @@
 ## Phase 0 — Foundation
 - [x] Create project brief, architecture and setup instructions
 - [x] Add first PlayCanvas bootstrap prototype (source committed; editor run not verified)
-- [ ] Import script into the PlayCanvas Editor
-- [ ] Confirm the scene launches without console errors
+- [x] Add a root browser entry page using the PlayCanvas engine
+- [ ] Deploy the static page with GitHub Pages and verify its public URL
+- [ ] Import/sync source into the separate PlayCanvas Editor project
+- [ ] Confirm both browser runtime and editor scene launch without console errors
 
 ## Phase 1 — Vertical slice
 - [x] Add an experimental AABB collision controller (not integrated or tested in scene)
 - [x] Add an arcade vehicle controller prototype (not integrated or tested in scene)
 - [x] Add an NPC patrol/interaction prototype (not integrated or tested in scene)
-- [ ] Integrate one movement controller and validate collisions in PlayCanvas
+- [x] Add approximate building AABB blocking in browser runtime
+- [ ] Integrate one movement controller and validate collisions in the PlayCanvas Editor
 - [ ] Add camera collision and polish touch controls
 - [ ] Build one detailed small city district
 - [ ] Complete one roleplay activity
@@ -20,22 +23,29 @@
 - [x] Add distance-based district visibility prototype (not asset streaming; not tested)
 - [ ] Implement actual asset streaming, spawn management and memory budgets
 - [ ] Optimize buildings, roads, props and lighting
-- [ ] Add NPC navigation, schedules and tested interactions
-- [ ] Add vehicle physics, entry/exit, traffic and collision tests
+- [x] Add a basic NPC greeting interaction
+- [ ] Add NPC navigation, schedules, dialogue and tested quest interactions
+- [x] Add a basic arcade vehicle entry/exit prototype
+- [ ] Add rigid-body vehicle physics, traffic and collision tests
 - [ ] Add audio zones and accessibility settings
 
 ## Phase 3 — Online foundation
 - [x] Add a minimal authoritative WebSocket movement server source prototype (not deployed or client-connected)
-- [ ] Connect PlayCanvas client to the server
-- [ ] Deploy behind HTTPS/WSS
+- [x] Connect browser prototype to Back4App Cloud Functions for saved state/chat/jobs
+- [x] Add polling-based nearby-player snapshots
+- [ ] Deploy Back4App Cloud Code and verify client connectivity
+- [ ] Add a dedicated authoritative realtime server and deploy behind HTTPS/WSS
 - [ ] Add authentication and session lifecycle
-- [ ] Add persistent profiles and validated character state
+- [x] Add Back4App Cloud Code source for profiles, player state, chat, jobs and vehicle state
+- [ ] Deploy Cloud Code and verify automatic Parse class/field creation
+- [ ] Add server-authoritative movement validation and production account lifecycle
 - [ ] Add moderation, reporting, rate limits and backups
 - [ ] Run load, latency, reconnect and abuse tests
 
 ## Phase 4 — Production readiness
 - [ ] Android browser performance pass
 - [ ] Desktop browser compatibility pass
+- [ ] Verify GitHub Pages workflow and live browser build
 - [ ] Security and privacy review
 - [ ] Closed playtest and bug triage
 - [ ] Public release only after stability checks
