@@ -28,4 +28,4 @@ Fields are created by Parse from the values written by Cloud Code; no manual col
 
 ## Current limits
 
-This is a backend prototype, not a production multiplayer server. Position updates are saved and nearby-player queries are available, but the browser client does not yet render remote players or provide authoritative real-time movement. Parse Cloud Code is not a dedicated high-frequency game-loop server. Use a separate authoritative realtime server for production-scale multiplayer.
+This is a backend prototype, not a production multiplayer server. Position updates are saved and nearby-player snapshots are polled and rendered by the browser client. This is delayed snapshot multiplayer, not smooth authoritative real-time movement. Client-submitted positions can still be spoofed, so rewards and movement must not be trusted for a public competitive economy. Parse Cloud Code is not a dedicated high-frequency game-loop server. Use a separate authoritative realtime server for production-scale multiplayer.
