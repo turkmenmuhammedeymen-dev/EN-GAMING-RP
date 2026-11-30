@@ -1,27 +1,38 @@
 # PlayCanvas Editor Setup
 
-This repository is the source/control point for project code and documentation. It does not automatically connect to the PlayCanvas project.
+GitHub stores the source files. It does not automatically edit or synchronize your PlayCanvas scene.
 
-## Import the first prototype script
+## A. Run the current greybox prototype
 1. Open your EN GAMING RP project in PlayCanvas Editor.
-2. In the Assets panel, create a new **Script** asset (JavaScript).
-3. Name it `en-gaming-rp-bootstrap.js`.
-4. Copy the complete source from this repository file:
-   `playcanvas/scripts/en-gaming-rp-bootstrap.js`
-5. Paste and save the asset.
-6. Add a Script Component to the root entity or create an empty entity named `GameBootstrap`.
-7. Add the script asset to the component and choose `enGamingRpBootstrap`.
-8. Save and click **Launch**.
+2. Create a JavaScript Script asset named `en-gaming-rp-bootstrap.js`.
+3. Copy the full contents of `playcanvas/scripts/en-gaming-rp-bootstrap.js` into it.
+4. Create an empty entity named `GameBootstrap`, add a Script Component, attach the asset and select `enGamingRpBootstrap`.
+5. Save and click Launch.
 
-## Expected result
-A generated greybox city block, a player capsule, a follow camera, a small HUD and movement controls. This is a functional starting point for editor validation, not a polished game.
+Expected first result: blockout city, player capsule, follow camera, HUD and keyboard/touch movement.
 
-## If it does not run
-- Check the browser developer console for the first error.
-- Confirm the script asset is attached to an entity with a Script Component.
-- Confirm the script name is exactly `enGamingRpBootstrap`.
-- Confirm the editor has finished saving before Launch.
-- Send the first console error and a screenshot; do not randomly change unrelated project settings.
+## B. Additional prototype scripts (not yet wired to the bootstrap scene)
+The following scripts are separate experiments and require scene entities/attributes to be configured:
+- `en-grp-world-collision.js`: assign a player entity. It uses hand-authored approximate AABB bounds for the current blockout, not full rigid-body physics or slope handling. Do not attach it alongside the bootstrap movement until the controllers are integrated; both currently process keyboard movement.
+- `en-grp-vehicle.js`: assign a vehicle entity and optionally a camera entity. Press E to toggle driving; WASD/arrows steer and move. This is an arcade prototype without wheel colliders, suspension, traffic rules or vehicle entry proximity checks.
+- `en-grp-npc.js`: attach to an NPC entity and assign the player entity. Press F near the NPC for a placeholder greeting. This is not pathfinding or a quest system.
+- `en-grp-district-streamer.js`: assign the player entity and district root entities. It toggles entity visibility by distance; it does not fetch assets from the network or unload memory.
 
-## Current limitation
-The repository connector cannot create or edit scenes inside your PlayCanvas account. The script must be imported into the editor by you. GitHub commits do not automatically synchronize to PlayCanvas unless a deployment/integration is configured.
+These scripts are source implementations only. They have not yet been validated in a PlayCanvas scene.
+
+## C. Multiplayer server prototype
+The Node.js WebSocket server is in `server/`.
+1. Use a separate server environment with Node.js 20+.
+2. In the `server` directory run `npm install`, then `npm start`.
+3. The HTTP health endpoint is `/`; WebSocket endpoint is `/.` on the same host/port.
+
+This is not yet connected to the PlayCanvas client and is not deployed. It has no accounts, database, character persistence, chat, economy, moderation or production anti-cheat. Do not treat the prototype session ID as authentication.
+
+## Troubleshooting
+- Check the browser developer console and send the first error.
+- Confirm the Script Component references the exact script name.
+- Save before Launch.
+- Do not attach multiple movement controllers to the same player until they have been integrated.
+
+## Current boundary
+The repository connector can commit source files, but cannot directly create/edit scenes in your PlayCanvas account. GitHub commits do not sync to PlayCanvas unless you configure an integration.
