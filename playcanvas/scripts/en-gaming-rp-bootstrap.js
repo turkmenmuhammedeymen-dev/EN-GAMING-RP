@@ -9,6 +9,7 @@ EnGamingRpBootstrap.prototype.initialize = function () {
     if (this.app.__enGamingRpStarted) return;
     this.app.__enGamingRpStarted = true;
     this._keys = Object.create(null);
+    this._touchElements = [];
     this._move = new pc.Vec3();
     this._yaw = 0;
     this._speed = 8;
@@ -136,10 +137,8 @@ EnGamingRpBootstrap.prototype._bindInput = function () {
     this._onKeyUp = function (e) { self._keys[e.code] = false; };
     window.addEventListener('keydown', this._onKeyDown);
     window.addEventListener('keyup', this._onKeyUp);
-    window.addEventListener('blur', function () { self._keys = Object.create(null); });
     this._blurHandler = function () { self._keys = Object.create(null); };
     window.addEventListener('blur', this._blurHandler);
-    this._touchElements = [];
 };
 
 EnGamingRpBootstrap.prototype._update = function (dt) {
