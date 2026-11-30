@@ -1,0 +1,10 @@
+{
+  "name": "en-gaming-rp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype authoritative WebSocket server for EN GAMING RP",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
