@@ -18,6 +18,8 @@
 - [ ] Build one detailed small city district
 - [ ] Complete one roleplay activity
 - [ ] Add and test local prototype save/load
+- [ ] Import a consistent first asset set: road, modular building, street prop, player, one car
+- [ ] Build one enterable shop and one small interior
 
 ## Phase 2 — World systems
 - [x] Add distance-based district visibility prototype (not asset streaming; not tested)
@@ -28,6 +30,8 @@
 - [x] Add a basic arcade vehicle entry/exit prototype
 - [ ] Add rigid-body vehicle physics, traffic and collision tests
 - [ ] Add audio zones and accessibility settings
+- [ ] Add reusable shop, home, dealership and garage templates
+- [ ] Expand the city with modular district kits and interior loading
 
 ## Phase 3 — Online foundation
 - [x] Add a minimal authoritative WebSocket movement server source prototype (not deployed or client-connected)
@@ -49,5 +53,8 @@
 - [ ] Security and privacy review
 - [ ] Closed playtest and bug triage
 - [ ] Public release only after stability checks
+
+## Asset and legal policy
+See [Asset Catalog & Acquisition Plan](ASSET_CATALOG_AND_ACQUISITION.md) and [PlayCanvas World Build Plan](PLAYCANVAS_WORLD_BUILD_PLAN.md). Production assets must have verified source/licence records and pass import, scale, performance and device tests. Do not mark an asset acquired or integrated until it is actually in the PlayCanvas project and verified.
 
 **Status rule:** a source file is not a finished game feature. A checkbox for integration, deployment or testing is completed only after that exact work has been performed and verified.
