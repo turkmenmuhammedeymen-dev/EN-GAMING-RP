@@ -16,7 +16,7 @@
 <div id="status">Motor: başlatılıyor</div>
 <div id="crosshair"></div>
 <div id="toast"></div>
-<div id="hud"><strong id="district">MERKEZ ŞEHİR</strong><div id="objective">Görev: Şehri keşfet. Rehber NPC'yi bul.</div><div id="actions"><button id="interact">Etkileşim (E)</button><button id="cameraMode">Kamera (C)</button><button id="save">Kaydet</button></div><div id="hint">WASD: hareket / sürüş · Fare: kamerayı döndür · E: araca bin / etkileşim · C: kamera · Mobil: yön tuşları</div><div id="credits" style="margin-top:6px;font-size:9px;color:#8fa8bb">Araç modeli: <a href="https://vinish.dev/free-3d-models/realistic-cars/" target="_blank" rel="noopener noreferrer" style="color:#c7d9e8">Executive Sedan — vinish.dev (CC BY 4.0)</a></div></div>
+<div id="hud"><strong id="district">MERKEZ ŞEHİR</strong><div id="objective">Görev: Şehri keşfet. Rehber NPC'yi bul.</div><div id="actions"><button id="interact">Etkileşim (E)</button><button id="cameraMode">Kamera (C)</button><button id="save">Kaydet</button></div><div id="hint">WASD: hareket / sürüş · Fare: kamerayı döndür · E: araca bin / etkileşim · C: kamera · Mobil: yön tuşları</div><div id="credits" style="margin-top:6px;font-size:9px;color:#8fa8bb">Araç modeli: <a href="https://vinish.dev/free-3d-models/realistic-cars/" target="_blank" rel="noopener noreferrer" style="color:#c7d9e8">Executive Sedan, Luxury Limousine ve Luxury SUV — vinish.dev (CC BY 4.0)</a></div></div>
 <div id="chat"><div id="messages">Çevrimiçi sohbet bağlantısı bekleniyor.</div><input id="chatInput" maxlength="180" placeholder="Mesaj yaz…"><button id="sendChat">Gönder</button></div>
 <div id="touch"><button class="blank"></button><button data-key="forward">▲</button><button class="blank"></button><button data-key="left">◀</button><button data-key="back">▼</button><button data-key="right">▶</button></div>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
@@ -28,7 +28,7 @@
 'use strict';
 var canvas=document.getElementById('renderCanvas'),statusEl=document.getElementById('status'),objective=document.getElementById('objective'),toastEl=document.getElementById('toast');
 var engine,scene,camera,player,car,carRoot,npc,marker,driving=false,cockpit=false,keys=Object.create(null),yaw=0,carSpeed=0;
-var solids=[],shops=[],remotePlayers={},lastSave=0,sessionReady=false,playerId=null,cfg=window.EN_GAMING_RP_CONFIG,jobStage=0,toastTimer=null;
+var solids=[],shops=[],remotePlayers={},showroomVehicles=[],lastSave=0,sessionReady=false,playerId=null,cfg=window.EN_GAMING_RP_CONFIG,jobStage=0,toastTimer=null;window.__EN_GAMING_RP_SHOWROOM_LOADED=[];
 function say(s){toastEl.textContent=s;toastEl.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.style.display='none';},3200);}
 function setStatus(s){statusEl.textContent=s;}
 function mat(name,color,rough,metal){var m=new BABYLON.PBRMaterial(name,scene);m.albedoColor=BABYLON.Color3.FromHexString(color);m.roughness=rough===undefined ? 0.78 : rough;m.metallic=metal||0;return m;}
@@ -64,6 +64,16 @@ function makeCar(){
   setStatus('Motor: Executive Sedan 3D modeli yüklendi');
  }).catch(function(err){console.warn('Executive Sedan GLB yüklenemedi:',err);buildFallbackCar();setStatus('Motor: 3D model erişilemedi · yedek araç');});
 }
+function loadShowroomVehicle(name,file,x,z){
+ var root=new BABYLON.TransformNode(name,scene);root.position.set(x,0,z);root.rotation.y=Math.PI;showroomVehicles.push(root);
+ BABYLON.SceneLoader.ImportMeshAsync('', 'https://models.vinish.dev/realistic-cars/', file, scene).then(function(result){
+  result.meshes.filter(function(m){return !m.parent;}).forEach(function(mesh){mesh.parent=root;});
+  var nodes=(result.transformNodes||[]).concat(result.meshes||[]);
+  if(!nodes.some(function(o){return o.name==='Body';}))throw new Error('Body node missing in '+file);
+  root.metadata={loaded:true,asset:file};
+  window.__EN_GAMING_RP_SHOWROOM_LOADED.push(file);
+ }).catch(function(err){console.warn('Showroom model could not load:',file,err);root.dispose(false,true);});
+}
 function makeCharacter(name,color,position){
  var root=new BABYLON.TransformNode(name,scene);root.position.copyFrom(position);
  var torso=BABYLON.MeshBuilder.CreateCapsule(name+'-body',{height:1.45,radius:.36},scene);torso.position.y=1.05;torso.material=mat(name+'-cloth',color,.9,0);torso.parent=root;
@@ -98,6 +108,8 @@ function buildWorld(){
  for(var px=-2;px<=2;px++)for(var pz=-2;pz<=2;pz++){if((px+pz)%2===0){var tree=BABYLON.MeshBuilder.CreateCylinder('tree-trunk',{height:2,diameter:.35},scene);tree.position.set(px*5,1,pz*5);tree.material=mat('bark','#594333');var crown=BABYLON.MeshBuilder.CreateSphere('tree-crown',{diameter:3.2,segments:12},scene);crown.position.set(px*5,3,pz*5);crown.material=mat('leaf','#315b43');}}
  player=makeCharacter('player','#2869a1',new BABYLON.Vector3(0,0,17));
  makeCar();
+ loadShowroomVehicle('showroom-limousine','luxury-limousine.glb',18,8);
+ loadShowroomVehicle('showroom-suv','luxury-suv.glb',34,8);
  npc=makeCharacter('city-guide','#2e805c',new BABYLON.Vector3(-8,0,16));
  marker=BABYLON.MeshBuilder.CreateCylinder('mission-marker',{diameter:3,height:.18,tessellation:32},scene);marker.position.set(0,.2,42);marker.material=mat('mission-gold','#e6b84f',.25,.35);marker.material.emissiveColor=new BABYLON.Color3(.45,.25,.02);
  var ring=BABYLON.MeshBuilder.CreateTorus('mission-ring',{diameter:4.3,thickness:.14},scene);ring.position.set(0,.5,42);ring.material=marker.material;
