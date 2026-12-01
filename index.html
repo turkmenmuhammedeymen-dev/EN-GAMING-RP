@@ -51,13 +51,18 @@ function buildFallbackCar(){
 }
 function makeCar(){
  carRoot=new BABYLON.TransformNode('executive-sedan',scene);carRoot.position.set(8,0,16);carRoot.metadata={wheels:[],loaded:false};car=carRoot;
- if(!BABYLON.SceneLoader||!BABYLON.SceneLoader.ImportMeshAsync){buildFallbackCar();setStatus('Motor: 3D model yükleyicisi yok');return;}
+ if(!BABYLON.SceneLoader||!BABYLON.SceneLoader.ImportMeshAsync){buildFallbackCar();setStatus('Motor: GLB yükleyicisi bulunamadı · yedek araç');return;}
  BABYLON.SceneLoader.ImportMeshAsync('', 'https://models.vinish.dev/realistic-cars/', 'executive-sedan.glb', scene).then(function(result){
   result.meshes.filter(function(m){return !m.parent;}).forEach(function(root){root.parent=carRoot;});
-  carRoot.metadata.wheels=['Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR'].map(function(n){return scene.getMeshByName(n)||scene.getTransformNodeByName(n);}).filter(Boolean);
+  var nodes=(result.transformNodes||[]).concat(result.meshes||[]);
+  ['Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR'].forEach(function(n,i){
+   var w=nodes.find(function(o){return o.name===n;});
+   if(w)carRoot.metadata.wheels.push({node:w,sign:(i%2?-1:1),lastSteer:0});
+  });
+  if(!nodes.some(function(o){return o.name==='Body';})||carRoot.metadata.wheels.length!==4)throw new Error('GLB model parts were not found as expected');
   carRoot.metadata.loaded=true;
-  setStatus('Motor: Babylon.js · Gerçek 3D sedan yüklendi');
- }).catch(function(err){console.warn('Executive Sedan GLB yüklenemedi:',err);buildFallbackCar();setStatus('Motor: GLB erişilemedi · Yedek araç');});
+  setStatus('Motor: Executive Sedan 3D modeli yüklendi');
+ }).catch(function(err){console.warn('Executive Sedan GLB yüklenemedi:',err);buildFallbackCar();setStatus('Motor: 3D model erişilemedi · yedek araç');});
 }
 function makeCharacter(name,color,position){
  var root=new BABYLON.TransformNode(name,scene);root.position.copyFrom(position);
@@ -110,7 +115,7 @@ function update(){
   car.rotation.y+=steer*1.5*dt*Math.min(1,Math.abs(carSpeed)/5)*(carSpeed<0?-1:1);
   var nx=car.position.x+Math.sin(car.rotation.y)*carSpeed*dt,nz=car.position.z+Math.cos(car.rotation.y)*carSpeed*dt;
   if(!blocked(nx,nz,1.6)){car.position.x=nx;car.position.z=nz;}else carSpeed=0;
-  car.metadata.wheels.forEach(function(w){w.rotation.x+=carSpeed*dt*1.8;});
+  car.metadata.wheels.forEach(function(entry){var w=entry.node||entry;var radius=entry.node?.getBoundingInfo?.().boundingBox.extendSize.y||.36;var spin=entry.sign||1;if(w.rotate){w.rotate(BABYLON.Axis.X,spin*carSpeed*dt/radius,BABYLON.Space.LOCAL);}else{w.rotation.x+=spin*carSpeed*dt/radius;}});
   player.position.copyFrom(car.position);player.rotation.y=car.rotation.y;
   if(cockpit){camera.alpha=car.rotation.y+Math.PI;camera.beta=1.42;camera.radius=.32;camera.target.set(car.position.x,1.65,car.position.z);}
   else{camera.target.set(car.position.x,1.2,car.position.z);camera.radius=9;}
