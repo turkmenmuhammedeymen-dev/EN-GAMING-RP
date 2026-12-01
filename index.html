@@ -80,10 +80,10 @@ function buildWorld(){
   addBuilding('district-building-'+bx+'-'+bz,cx,cz,w,d,h,colors[(Math.abs(bx+bz))%colors.length],title);
  }
  // Distinct city services around the central plaza.
- addBuilding('EN-MARKET',-25,0,18,18,10,'#b7a17b','EN MARKET');
- addBuilding('EN-MOTORS',26,0,23,20,12,'#566a78','EN MOTORS');
- addBuilding('CITY-BANK',0,-29,20,17,13,'#777f8b','CITY BANK');
- addBuilding('CITY-HOSPITAL',0,29,22,18,15,'#b7c1c5','HOSPITAL');
+ addBuilding('EN-MARKET',-26,25,18,18,10,'#b7a17b','EN MARKET');
+ addBuilding('EN-MOTORS',26,25,23,20,12,'#566a78','EN MOTORS');
+ addBuilding('CITY-BANK',-26,-26,20,17,13,'#777f8b','CITY BANK');
+ addBuilding('CITY-HOSPITAL',26,-26,22,18,15,'#b7c1c5','HOSPITAL');
  // Pedestrian plaza and parking bays.
  box('central-plaza',0,.08,0,25,.12,25,mat('plaza-stone','#a6a49b',.95,0));
  for(var px=-2;px<=2;px++)for(var pz=-2;pz<=2;pz++){if((px+pz)%2===0){var tree=BABYLON.MeshBuilder.CreateCylinder('tree-trunk',{height:2,diameter:.35},scene);tree.position.set(px*5,1,pz*5);tree.material=mat('bark','#594333');var crown=BABYLON.MeshBuilder.CreateSphere('tree-crown',{diameter:3.2,segments:12},scene);crown.position.set(px*5,3,pz*5);crown.material=mat('leaf','#315b43');}}
@@ -125,9 +125,9 @@ function interact(){
  var pos=driving?car.position:player.position;
  if(!driving&&near(pos,car.position,4.5)){driving=true;carSpeed=0;car.position.copyFrom(player.position);car.position.x+=1.5;say('Lüks araca bindin. WASD ile sür, E ile in.');return;}
  if(driving){driving=false;player.position.x=car.position.x+2.2;player.position.z=car.position.z;player.rotation.y=car.rotation.y;say('Araçtan indin.');return;}
- if(near(pos,npc.position,4.5)){say('Şehir Rehberi: Hoş geldin! İlk görevin EN MOTORS galerisine gidip araçları keşfetmek.');jobStage=Math.max(jobStage,1);objective.textContent='Görev: EN MOTORS galerisine git (merkez meydanın doğusu).';return;}
- if(near(pos,new BABYLON.Vector3(-25,0,0),11)){say('EN MARKET: Alışveriş sistemi hazırlanıyor.');return;}
- if(near(pos,new BABYLON.Vector3(26,0,0),13)){say('EN MOTORS: Galeriye hoş geldin. Araç satın alma sistemi sonraki aşamada.');jobStage=2;objective.textContent='Görev tamamlandı: Galeriyi keşfettin. Yeni görevler yakında.';return;}
+ if(near(pos,npc.position,4.5)){say('Şehir Rehberi: Hoş geldin! İlk görevin EN MOTORS galerisine gidip araçları keşfetmek.');jobStage=Math.max(jobStage,1);objective.textContent='Görev: EN MOTORS galerisine git (merkez meydanın kuzeydoğusu).';return;}
+ if(near(pos,new BABYLON.Vector3(-26,0,25),11)){say('EN MARKET: Alışveriş sistemi hazırlanıyor.');return;}
+ if(near(pos,new BABYLON.Vector3(26,0,25),13)){say('EN MOTORS: Galeriye hoş geldin. Araç satın alma sistemi sonraki aşamada.');jobStage=2;objective.textContent='Görev tamamlandı: Galeriyi keşfettin. Yeni görevler yakında.';return;}
  if(near(pos,new BABYLON.Vector3(0,0,42),7)){jobStage=3;objective.textContent='Görev tamamlandı: Şehir meydanına ulaştın.';say('Görev tamamlandı! Şehir keşif ödülü: 250 kredi (demo).');return;}
  say('Yakında etkileşim kurulabilecek bir nokta yok.');
 }
