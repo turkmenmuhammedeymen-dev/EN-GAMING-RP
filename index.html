@@ -20,6 +20,7 @@
 <div id="chat"><div id="messages">Çevrimiçi sohbet bağlantısı bekleniyor.</div><input id="chatInput" maxlength="180" placeholder="Mesaj yaz…"><button id="sendChat">Gönder</button></div>
 <div id="touch"><button class="blank"></button><button data-key="forward">▲</button><button class="blank"></button><button data-key="left">◀</button><button data-key="back">▼</button><button data-key="right">▶</button></div>
 <script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
 <script src="https://npmcdn.com/parse@4.3.0/dist/parse.min.js"></script>
 <script src="./config/back4app.js"></script>
 <script>
@@ -42,18 +43,21 @@ function addBuilding(name,x,z,w,d,h,color,sign){
  solids.push({x:x,z:z,hx:w/2+.55,hz:d/2+.55});
  return b;
 }
+function buildFallbackCar(){
+ var body=box('fallback-body',0,1.05,0,2.15,.72,4.8,mat('fallback-paint','#18232e',.2,.82));body.parent=carRoot;
+ var cabin=box('fallback-cabin',0,1.72,-.25,1.78,.85,2.45,mat('fallback-glass','#142c3c',.16,.5));cabin.parent=carRoot;
+ var wheelMat=mat('fallback-rubber','#101317',.95,0),rim=mat('fallback-alloy','#9ba9b4',.25,.85);
+ for(var side=-1;side<=1;side+=2)for(var z=-1;z<=1;z+=2){var wh=BABYLON.MeshBuilder.CreateCylinder('fallback-wheel',{diameter:.78,height:.28,tessellation:24},scene);wh.rotation.z=Math.PI/2;wh.position.set(side*1.08,.48,z*1.55);wh.material=wheelMat;wh.parent=carRoot;carRoot.metadata.wheels.push(wh);var hub=BABYLON.MeshBuilder.CreateCylinder('fallback-rim',{diameter:.42,height:.3,tessellation:16},scene);hub.rotation.z=Math.PI/2;hub.position.copyFrom(wh.position);hub.material=rim;hub.parent=carRoot;}
+}
 function makeCar(){
- carRoot=new BABYLON.TransformNode('luxury-sedan',scene);carRoot.position.set(8,0,16);
- var body=box('sedan-body',0,1.05,0,2.15,.72,4.8,mat('obsidian-paint','#18232e',.2,.82));body.parent=carRoot;
- var cabin=box('sedan-cabin',0,1.72,-.25,1.78,.85,2.45,mat('tinted-glass','#142c3c',.16,.5));cabin.parent=carRoot;
- var hood=box('hood',0,1.35,1.55,2.05,.16,1.25,mat('hood','#202d39',.22,.8));hood.parent=carRoot;
- var chrome=mat('chrome','#a9b4bc',.18,.9);
- for(var side=-1;side<=1;side+=2){var trim=box('side-trim',side*1.08,.92,0,.045,.09,3.7,chrome);trim.parent=carRoot;}
- var wheelMat=mat('rubber','#101317',.95,0),rim=mat('alloy','#9ba9b4',.25,.85);
- carRoot.metadata={wheels:[]};
- for(var s=-1;s<=1;s+=2)for(var z=-1;z<=1;z+=2){var wh=BABYLON.MeshBuilder.CreateCylinder('wheel',{diameter:.78,height:.28,tessellation:24},scene);wh.rotation.z=Math.PI/2;wh.position.set(s*1.08,.48,z*1.55);wh.material=wheelMat;wh.parent=carRoot;var hub=BABYLON.MeshBuilder.CreateCylinder('rim',{diameter:.42,height:.3,tessellation:16},scene);hub.rotation.z=Math.PI/2;hub.position.copyFrom(wh.position);hub.material=rim;hub.parent=carRoot;carRoot.metadata.wheels.push(wh);}
- var lights=mat('headlights','#f8e7b2',.2,.2);for(var s2=-1;s2<=1;s2+=2){var lamp=box('headlamp',s2*.72,1.25,2.42,.42,.22,.06,lights);lamp.parent=carRoot;}
- car=carRoot;
+ carRoot=new BABYLON.TransformNode('executive-sedan',scene);carRoot.position.set(8,0,16);carRoot.metadata={wheels:[],loaded:false};car=carRoot;
+ if(!BABYLON.SceneLoader||!BABYLON.SceneLoader.ImportMeshAsync){buildFallbackCar();setStatus('Motor: 3D model yükleyicisi yok');return;}
+ BABYLON.SceneLoader.ImportMeshAsync('', 'https://models.vinish.dev/realistic-cars/', 'executive-sedan.glb', scene).then(function(result){
+  result.meshes.filter(function(m){return !m.parent;}).forEach(function(root){root.parent=carRoot;});
+  carRoot.metadata.wheels=['Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR'].map(function(n){return scene.getMeshByName(n)||scene.getTransformNodeByName(n);}).filter(Boolean);
+  carRoot.metadata.loaded=true;
+  setStatus('Motor: Babylon.js · Gerçek 3D sedan yüklendi');
+ }).catch(function(err){console.warn('Executive Sedan GLB yüklenemedi:',err);buildFallbackCar();setStatus('Motor: GLB erişilemedi · Yedek araç');});
 }
 function makeCharacter(name,color,position){
  var root=new BABYLON.TransformNode(name,scene);root.position.copyFrom(position);
