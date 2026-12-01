@@ -1,97 +1,162 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101923"><title>EN GAMING RP</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1420">
+<title>EN GAMING RP — Açık Dünya</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;color:#fff;font-family:Arial,sans-serif}#application{width:100%;height:100%;display:block;touch-action:none}#brand{position:fixed;top:14px;left:16px;z-index:5;text-shadow:0 2px 8px #000;pointer-events:none}#brand strong{font-size:19px;letter-spacing:2px}#brand small{display:block;color:#d5e1eb;margin-top:4px}#status{position:fixed;right:14px;top:14px;z-index:6;background:#0c1722cc;border:1px solid #ffffff25;border-radius:10px;padding:9px 12px;font-size:12px}#panel{position:fixed;left:14px;bottom:14px;z-index:6;background:#0c1722dd;border:1px solid #ffffff25;border-radius:12px;padding:10px;max-width:min(360px,calc(100vw - 28px));font-size:12px}#panel button,#chat button{background:#1d6b9c;color:#fff;border:0;border-radius:8px;padding:8px 10px;margin:3px;cursor:pointer}#chat{position:fixed;right:14px;bottom:14px;z-index:6;width:min(300px,45vw);background:#0c1722dd;border:1px solid #ffffff25;border-radius:12px;padding:9px}#messages{height:100px;overflow:auto;font-size:11px;color:#d9e6ef}#chat input{width:65%;padding:8px;border-radius:7px;border:1px solid #456;background:#152535;color:#fff}#touch{position:fixed;right:18px;bottom:150px;z-index:7;display:grid;grid-template-columns:48px 48px 48px;gap:5px}#touch button{height:44px;border:1px solid #ffffff66;border-radius:10px;background:#142638bb;color:white;font-size:18px;touch-action:none}#touch .empty{visibility:hidden}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#101923;z-index:20;font-size:14px;color:#d7e7f4} @media(max-width:650px){#chat{display:none}#panel{max-width:220px}#touch{bottom:125px}}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1420;color:#fff;font-family:Inter,Arial,sans-serif}#renderCanvas{width:100%;height:100%;display:block;touch-action:none;outline:0}#brand{position:fixed;top:15px;left:17px;z-index:4;text-shadow:0 2px 9px #000;pointer-events:none}#brand b{font-size:19px;letter-spacing:3px}#brand small{display:block;color:#c4d4e2;font-size:10px;letter-spacing:2px;margin-top:4px}#status{position:fixed;right:15px;top:15px;z-index:5;background:#07111ddd;border:1px solid #ffffff25;border-radius:10px;padding:9px 12px;font-size:11px;color:#d9e9f6}#hud{position:fixed;left:15px;bottom:15px;z-index:5;width:min(340px,calc(100vw - 30px));padding:12px;background:#07111ddd;border:1px solid #ffffff24;border-radius:13px;font-size:12px;line-height:1.6}#hud strong{color:#f3c76a}#objective{color:#d7e6f1;margin:5px 0 8px}button{border:1px solid #ffffff30;border-radius:8px;background:#173b56;color:#fff;padding:8px 11px;font-weight:600;cursor:pointer}button:active{transform:scale(.97)}#actions{display:flex;flex-wrap:wrap;gap:6px}#hint{color:#9fb6c8;font-size:10px;margin-top:7px}#toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:8;background:#07111eee;border:1px solid #e4bd6b88;border-radius:10px;padding:12px 18px;max-width:85vw;text-align:center;display:none}#touch{position:fixed;right:15px;bottom:18px;z-index:6;display:grid;grid-template-columns:48px 48px 48px;gap:5px}#touch button{height:45px;padding:0;background:#0b1b2dcc;border-color:#ffffff55;font-size:18px;touch-action:none}#touch .blank{visibility:hidden}#chat{position:fixed;right:15px;bottom:15px;z-index:5;width:260px;background:#07111ddd;border:1px solid #ffffff24;border-radius:12px;padding:9px}#messages{height:74px;overflow:auto;font-size:11px;color:#d8e5ef}#chat input{width:68%;padding:8px;border:1px solid #526779;border-radius:7px;background:#102233;color:white}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#0b1420;z-index:20;color:#dbe9f4}#crosshair{position:fixed;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff9;z-index:3;pointer-events:none}@media(max-width:700px){#chat{display:none}#hud{width:220px;font-size:11px}#touch{bottom:145px}#brand b{font-size:16px}}
 </style>
 </head>
 <body>
-<div id="loading">EN GAMING RP yükleniyor…</div>
-<canvas id="application"></canvas>
-<div id="brand"><strong>EN GAMING RP</strong><small>Şehir yaşamı · Tarayıcı prototipi</small></div>
-<div id="status">Sunucu: bağlanıyor…</div>
-<div id="panel"><b>Kontroller</b><br>WASD / ok tuşları: yürü · E: araca bin/in · F: NPC ile konuş<br><span id="task">Görev: Şehri keşfet.</span><br><button id="job">Görevi tamamla (demo)</button></div>
-<div id="chat"><div id="messages">Sohbet yükleniyor…</div><input id="chatInput" maxlength="180" placeholder="Mesaj yaz…"><button id="sendChat">Gönder</button></div>
-<div id="touch">
-<button class="empty"></button><button data-key="forward">▲</button><button class="empty"></button>
-<button data-key="left">◀</button><button data-key="back">▼</button><button data-key="right">▶</button>
-</div>
-<script src="https://code.playcanvas.com/playcanvas-stable.min.js"></script>
+<div id="loading">EN GAMING RP dünyası hazırlanıyor…</div>
+<canvas id="renderCanvas"></canvas>
+<div id="brand"><b>EN GAMING RP</b><small>OPEN WORLD ROLEPLAY</small></div>
+<div id="status">Motor: başlatılıyor</div>
+<div id="crosshair"></div>
+<div id="toast"></div>
+<div id="hud"><strong id="district">MERKEZ ŞEHİR</strong><div id="objective">Görev: Şehri keşfet. Rehber NPC'yi bul.</div><div id="actions"><button id="interact">Etkileşim (E)</button><button id="cameraMode">Kamera (C)</button><button id="save">Kaydet</button></div><div id="hint">WASD: hareket / sürüş · Fare: kamerayı döndür · E: araca bin / etkileşim · C: kamera · Mobil: yön tuşları</div></div>
+<div id="chat"><div id="messages">Çevrimiçi sohbet bağlantısı bekleniyor.</div><input id="chatInput" maxlength="180" placeholder="Mesaj yaz…"><button id="sendChat">Gönder</button></div>
+<div id="touch"><button class="blank"></button><button data-key="forward">▲</button><button class="blank"></button><button data-key="left">◀</button><button data-key="back">▼</button><button data-key="right">▶</button></div>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
 <script src="https://npmcdn.com/parse@4.3.0/dist/parse.min.js"></script>
 <script src="./config/back4app.js"></script>
 <script>
 (function(){
 'use strict';
-var statusEl=document.getElementById('status'), loading=document.getElementById('loading');
-var cfg=window.EN_GAMING_RP_CONFIG, sessionReady=false, playerId=null, lastSave=0, lastChat=0;
-var keys=Object.create(null), player, camera, car, npc, app, driving=false, speed=8, yaw=0, solids=[], remotePlayers=Object.create(null), lastRemote=0;
-function status(t){statusEl.textContent=t;}
-function cloud(name,params){return Parse.Cloud.run(name,params||{});}
-function initBackend(){
- if(!cfg||!window.Parse){status('Sunucu: SDK yüklenemedi');return Promise.resolve();}
- Parse.initialize(cfg.appId,cfg.javascriptKey); Parse.serverURL=cfg.serverURL;
- return Parse.User.currentAsync().then(function(u){return u||Parse.AnonymousUtils.logIn();})
- .then(function(u){playerId=u.id;sessionReady=true;return cloud('gameBootstrap');})
- .then(function(data){status('Sunucu: bağlı · '+data.profile.displayName);document.getElementById('task').textContent='Görev: '+data.jobs.map(function(j){return j.title;}).join(' / ');return refreshChat();})
- .catch(function(e){status('Sunucu: bağlantı bekleniyor');console.warn('Back4App:',e);});
+var canvas=document.getElementById('renderCanvas'),statusEl=document.getElementById('status'),objective=document.getElementById('objective'),toastEl=document.getElementById('toast');
+var engine,scene,camera,player,car,carRoot,npc,marker,driving=false,cockpit=false,keys=Object.create(null),yaw=0,carSpeed=0;
+var solids=[],shops=[],remotePlayers={},lastSave=0,sessionReady=false,playerId=null,cfg=window.EN_GAMING_RP_CONFIG,jobStage=0,toastTimer=null;
+function say(s){toastEl.textContent=s;toastEl.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.style.display='none';},3200);}
+function setStatus(s){statusEl.textContent=s;}
+function mat(name,color,rough,metal){var m=new BABYLON.PBRMaterial(name,scene);m.albedoColor=BABYLON.Color3.FromHexString(color);m.roughness=rough===undefined?.78:rough;m.metallic=metal||0;return m;}
+function box(name,x,y,z,w,h,d,m){var o=BABYLON.MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);o.position.set(x,y,z);o.material=m;return o;}
+function makeLabel(text,x,y,z,w){var plane=BABYLON.MeshBuilder.CreatePlane('sign-'+text,{width:w||9,height:1.7},scene);plane.position.set(x,y,z);var tex=new BABYLON.DynamicTexture('signtex-'+text,{width:1024,height:192},scene,false);tex.hasAlpha=true;tex.drawText(text,30,130,'bold 82px Arial','#f4d28b','transparent',true);var sm=new BABYLON.StandardMaterial('signmat-'+text,scene);sm.diffuseTexture=tex;sm.emissiveColor=new BABYLON.Color3(.8,.65,.35);sm.disableLighting=true;plane.material=sm;return plane;}
+function addBuilding(name,x,z,w,d,h,color,sign){
+ var b=box(name,x,h/2,z,w,h,d,mat('facade-'+name,color,.65,.12));
+ var roof=box(name+'-roof',x,h+.08,z,w+.2,.16,d+.2,mat('roof-'+name,'#343d46',.9));
+ var glass=mat('windows-'+name,'#16384c',.22,.45);
+ for(var yy=3;yy<h-1;yy+=3.4){for(var xx=-w/2+2;xx<w/2-1;xx+=3.2){var win=box(name+'-window',x+xx,yy,z-d/2-.035,1.65,1.8,.08,glass);}}
+ if(sign){makeLabel(sign,x,h*.58,z-d/2-.09,Math.min(w-2,13));}
+ solids.push({x:x,z:z,hx:w/2+.55,hz:d/2+.55});
+ return b;
 }
-function mat(r,g,b){var m=new pc.StandardMaterial();m.diffuse=new pc.Color(r,g,b);m.roughness=.82;m.update();return m;}
-function box(name,x,y,z,sx,sy,sz,material){
- var e=new pc.Entity(name);e.addComponent('render',{type:'box'});e.render.material=material;e.setLocalScale(sx,sy,sz);e.setPosition(x,y,z);app.root.addChild(e);return e;
+function makeCar(){
+ carRoot=new BABYLON.TransformNode('luxury-sedan',scene);carRoot.position.set(8,0,16);
+ var body=box('sedan-body',0,1.05,0,2.15,.72,4.8,mat('obsidian-paint','#18232e',.2,.82));body.parent=carRoot;
+ var cabin=box('sedan-cabin',0,1.72,-.25,1.78,.85,2.45,mat('tinted-glass','#142c3c',.16,.5));cabin.parent=carRoot;
+ var hood=box('hood',0,1.35,1.55,2.05,.16,1.25,mat('hood','#202d39',.22,.8));hood.parent=carRoot;
+ var chrome=mat('chrome','#a9b4bc',.18,.9);
+ for(var side=-1;side<=1;side+=2){var trim=box('side-trim',side*1.08,.92,0,.045,.09,3.7,chrome);trim.parent=carRoot;}
+ var wheelMat=mat('rubber','#101317',.95,0),rim=mat('alloy','#9ba9b4',.25,.85);
+ carRoot.metadata={wheels:[]};
+ for(var s=-1;s<=1;s+=2)for(var z=-1;z<=1;z+=2){var wh=BABYLON.MeshBuilder.CreateCylinder('wheel',{diameter:.78,height:.28,tessellation:24},scene);wh.rotation.z=Math.PI/2;wh.position.set(s*1.08,.48,z*1.55);wh.material=wheelMat;wh.parent=carRoot;var hub=BABYLON.MeshBuilder.CreateCylinder('rim',{diameter:.42,height:.3,tessellation:16},scene);hub.rotation.z=Math.PI/2;hub.position.copyFrom(wh.position);hub.material=rim;hub.parent=carRoot;carRoot.metadata.wheels.push(wh);}
+ var lights=mat('headlights','#f8e7b2',.2,.2);for(var s2=-1;s2<=1;s2+=2){var lamp=box('headlamp',s2*.72,1.25,2.42,.42,.22,.06,lights);lamp.parent=carRoot;}
+ car=carRoot;
 }
-function build(){
- app=new pc.Application(document.getElementById('application'),{mouse:new pc.Mouse(document.getElementById('application')),keyboard:new pc.Keyboard(window),graphicsDeviceOptions:{alpha:false,antialias:true,deviceTypes:['webgl2','webgl']}});
- app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);app.setCanvasResolution(pc.RESOLUTION_AUTO);window.addEventListener('resize',function(){app.resizeCanvas();});
- app.scene.ambientLight=new pc.Color(.45,.5,.58);
- var ground=mat(.17,.24,.21), road=mat(.075,.085,.1), concrete=mat(.43,.46,.49), glass=mat(.12,.27,.36), white=mat(.82,.82,.75), green=mat(.13,.48,.3), blue=mat(.12,.42,.72), red=mat(.65,.16,.12);
- box('Ground',0,-.4,0,600,.5,600,ground);
- for(var i=-4;i<=4;i++){box('RoadX'+i,0,-.08,i*55,600,.12,13,road);box('RoadZ'+i,i*55,-.08,0,13,.12,600,road);}
- for(var x=-4;x<=4;x++)for(var z=-4;z<=4;z++){
-  if(Math.abs(x)<1&&Math.abs(z)<1)continue;
-  var h=12+((x*x+z*z+Math.abs(x*7+z*11))%5)*5;
-  var bx=x*55+((x%2)*9), bz=z*55+((z%2)*8);
-  box('Building_'+x+'_'+z,bx,h/2,bz,25,h,25,((x+z)&1)?glass:concrete);
-  solids.push({x:bx,z:bz,hx:13.2,hz:13.2});
-  box('Roof_'+x+'_'+z,x*55+((x%2)*9),h+.15,z*55+((z%2)*8),25.5,.3,25.5,white);
+function makeCharacter(name,color,position){
+ var root=new BABYLON.TransformNode(name,scene);root.position.copyFrom(position);
+ var torso=BABYLON.MeshBuilder.CreateCapsule(name+'-body',{height:1.45,radius:.36},scene);torso.position.y=1.05;torso.material=mat(name+'-cloth',color,.9,0);torso.parent=root;
+ var head=BABYLON.MeshBuilder.CreateSphere(name+'-head',{diameter:.48,segments:16},scene);head.position.y=1.95;head.material=mat(name+'-skin','#bd987c',.95,0);head.parent=root;
+ return root;
+}
+function buildWorld(){
+ scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(.48,.68,.84,1);scene.collisionsEnabled=true;
+ var hemi=new BABYLON.HemisphericLight('sky-light',new BABYLON.Vector3(0,1,0),scene);hemi.intensity=.85;
+ var sun=new BABYLON.DirectionalLight('sun',new BABYLON.Vector3(-.45,-1,.3),scene);sun.position=new BABYLON.Vector3(80,130,-60);sun.intensity=1.25;
+ var shadows=new BABYLON.ShadowGenerator(1024,sun);shadows.useBlurExponentialShadowMap=true;shadows.blurKernel=24;
+ var ground=BABYLON.MeshBuilder.CreateGround('city-ground',{width:620,height:620,subdivisions:2},scene);ground.material=mat('grass','#596b59',.98,0);ground.checkCollisions=true;
+ var asphalt=mat('asphalt','#20252b',.94,0),line=mat('road-marking','#e5dfc9',.8,0),sidewalk=mat('sidewalk','#858b8e',.95,0);
+ for(var i=-5;i<=5;i++){var road1=box('avenue-x',0,.015,i*52,620,.04,14,asphalt);var road2=box('avenue-z',i*52,.016,0,14,.04,620,asphalt);road1.isPickable=false;road2.isPickable=false;
+  for(var k=-290;k<=290;k+=18){box('lane-x',k,.04,i*52,7,.025,.18,line);box('lane-z',i*52,.041,k,.18,.025,7,line);}
  }
- for(var n=-270;n<=270;n+=55){box('LaneX'+n,n,.005,0,.25,.025,8,white);box('LaneZ'+n,0,.006,n,8,.025,.25,white);}
- var sun=new pc.Entity('Sun');sun.addComponent('light',{type:'directional',color:new pc.Color(1,.93,.8),intensity:1.3,castShadows:true});sun.setEulerAngles(45,35,0);app.root.addChild(sun);
- player=new pc.Entity('Player');player.addComponent('render',{type:'capsule'});player.render.material=blue;player.setLocalScale(.9,1.8,.9);player.setPosition(0,1,18);app.root.addChild(player);
- camera=new pc.Entity('Camera');camera.addComponent('camera',{clearColor:new pc.Color(.42,.62,.78),farClip:900});app.root.addChild(camera);
- car=new pc.Entity('StarterCar');car.addComponent('render',{type:'box'});car.render.material=red;car.setLocalScale(2,1,4);car.setPosition(7,.65,18);app.root.addChild(car);
- var roof=box('CarRoof',7,1.35,18,1.65,.55,1.9,glass);car.__roof=roof;
- npc=new pc.Entity('CityGuide');npc.addComponent('render',{type:'capsule'});npc.render.material=green;npc.setLocalScale(.8,1.7,.8);npc.setPosition(-5,1,18);app.root.addChild(npc);
- var marker=box('CourierDropMarker',0,1,32,2,2,.5,mat(.95,.72,.12));marker.setEulerAngles(0,45,0);
- camera.setPosition(0,5,28);camera.lookAt(0,1,18);
- app.on('update',update);app.start();loading.style.display='none';
+ for(var bx=-5;bx<=5;bx++)for(var bz=-5;bz<=5;bz++){
+  if(Math.abs(bx)<1&&Math.abs(bz)<1)continue;
+  var cx=bx*52+(bx%2?11:-11),cz=bz*52+(bz%2?10:-10),w=24+(Math.abs(bx+bz)%3)*3,d=23+(Math.abs(bx*2-bz)%3)*3,h=15+((Math.abs(bx*7+bz*11))%7)*5;
+  var colors=['#64717c','#8b8174','#536a75','#a39b8d','#59636a'];
+  var special=(Math.abs(bx)+Math.abs(bz))%7;
+  var title=special===0?'MARKET':special===1?'AUTO GALERI':special===2?'BANK':special===3?'HASTANE':'';
+  addBuilding('district-building-'+bx+'-'+bz,cx,cz,w,d,h,colors[(Math.abs(bx+bz))%colors.length],title);
+ }
+ // Distinct city services around the central plaza.
+ addBuilding('EN-MARKET',-25,0,18,18,10,'#b7a17b','EN MARKET');
+ addBuilding('EN-MOTORS',26,0,23,20,12,'#566a78','EN MOTORS');
+ addBuilding('CITY-BANK',0,-29,20,17,13,'#777f8b','CITY BANK');
+ addBuilding('CITY-HOSPITAL',0,29,22,18,15,'#b7c1c5','HOSPITAL');
+ // Pedestrian plaza and parking bays.
+ box('central-plaza',0,.08,0,25,.12,25,mat('plaza-stone','#a6a49b',.95,0));
+ for(var px=-2;px<=2;px++)for(var pz=-2;pz<=2;pz++){if((px+pz)%2===0){var tree=BABYLON.MeshBuilder.CreateCylinder('tree-trunk',{height:2,diameter:.35},scene);tree.position.set(px*5,1,pz*5);tree.material=mat('bark','#594333');var crown=BABYLON.MeshBuilder.CreateSphere('tree-crown',{diameter:3.2,segments:12},scene);crown.position.set(px*5,3,pz*5);crown.material=mat('leaf','#315b43');}}
+ player=makeCharacter('player','#2869a1',new BABYLON.Vector3(0,0,17));
+ makeCar();
+ npc=makeCharacter('city-guide','#2e805c',new BABYLON.Vector3(-8,0,16));
+ marker=BABYLON.MeshBuilder.CreateCylinder('mission-marker',{diameter:3,height:.18,tessellation:32},scene);marker.position.set(0,.2,42);marker.material=mat('mission-gold','#e6b84f',.25,.35);marker.material.emissiveColor=new BABYLON.Color3(.45,.25,.02);
+ var ring=BABYLON.MeshBuilder.CreateTorus('mission-ring',{diameter:4.3,thickness:.14},scene);ring.position.set(0,.5,42);ring.material=marker.material;
+ camera=new BABYLON.ArcRotateCamera('follow-camera',Math.PI,1.12,10,new BABYLON.Vector3(0,1,17),scene);camera.lowerRadiusLimit=3;camera.upperRadiusLimit=24;camera.lowerBetaLimit=.25;camera.upperBetaLimit=1.48;camera.attachControl(canvas,true);camera.wheelPrecision=45;camera.panningSensibility=0;camera.inputs.attached.pointers.buttons=[0,1,2];
+ shadows.addShadowCaster(player.getChildMeshes()[0]);shadows.addShadowCaster(car.getChildMeshes()[0]);
+ scene.onBeforeRenderObservable.add(update);
 }
-function update(dt){
- var f=(keys.KeyW||keys.ArrowUp||keys.forward)?1:0,b=(keys.KeyS||keys.ArrowDown||keys.back)?1:0,l=(keys.KeyA||keys.ArrowLeft||keys.left)?1:0,r=(keys.KeyD||keys.ArrowRight||keys.right)?1:0;
- var dx=r-l,dz=b-f,len=Math.hypot(dx,dz);
- if(len){dx/=len;dz/=len;var p=player.getPosition();var v=driving?17:8;var nx=Math.max(-285,Math.min(285,p.x+dx*v*dt)),nz=Math.max(-285,Math.min(285,p.z+dz*v*dt));
-  var radius=driving?2.4:1.0;var blocked=solids.some(function(bd){return Math.abs(nx-bd.x)<bd.hx+radius&&Math.abs(nz-bd.z)<bd.hz+radius;});
-  if(!blocked){p.x=nx;p.z=nz;player.setPosition(p);yaw=Math.atan2(dx,dz)*180/Math.PI;player.setEulerAngles(0,yaw,0);if(driving){car.setPosition(p.x,.65,p.z);car.setEulerAngles(0,yaw,0);car.__roof.setPosition(p.x,p.y+.35,p.z);}}}
- var p2=player.getPosition(),target=new pc.Vec3(p2.x+Math.sin(yaw*Math.PI/180)*-9, p2.y+5.3,p2.z+Math.cos(yaw*Math.PI/180)*-9),cp=camera.getPosition();cp.lerp(cp,target,1-Math.pow(.001,dt));camera.setPosition(cp);camera.lookAt(p2.x,p2.y+1,p2.z);
- if(sessionReady&&Date.now()-lastSave>1800){lastSave=Date.now();cloud('savePlayerState',{position:{x:p2.x,y:p2.y,z:p2.z},yaw:yaw,vehicleMode:driving}).catch(function(){});if(driving)cloud('saveVehicleState',{position:{x:p2.x,y:p2.y,z:p2.z},yaw:yaw,vehicleId:'starter-car'}).catch(function(){});}
- if(sessionReady&&Date.now()-lastRemote>3000){lastRemote=Date.now();cloud('getNearbyPlayers',{position:{x:p2.x,z:p2.z},radius:160}).then(function(rows){var seen=Object.create(null);rows.forEach(function(row){if(row.playerId===playerId)return;seen[row.playerId]=true;var e=remotePlayers[row.playerId];if(!e){e=new pc.Entity('RemotePlayer');e.addComponent('render',{type:'capsule'});e.render.material=mat(.85,.62,.18);e.setLocalScale(.9,1.8,.9);app.root.addChild(e);remotePlayers[row.playerId]=e;}var rp=row.position||{};e.setPosition(rp.x||0,rp.y||1,rp.z||0);});Object.keys(remotePlayers).forEach(function(id){if(!seen[id]){app.root.removeChild(remotePlayers[id]);delete remotePlayers[id];}});}).catch(function(){});}
+function blocked(x,z,r){return solids.some(function(b){return Math.abs(x-b.x)<b.hx+r&&Math.abs(z-b.z)<b.hz+r;});}
+function near(a,b,d){return BABYLON.Vector3.Distance(new BABYLON.Vector3(a.x,0,a.z),new BABYLON.Vector3(b.x,0,b.z))<d;}
+function update(){
+ var dt=Math.min(engine.getDeltaTime()/1000,.05),f=(keys.KeyW||keys.ArrowUp||keys.forward)?1:0,b=(keys.KeyS||keys.ArrowDown||keys.back)?1:0,l=(keys.KeyA||keys.ArrowLeft||keys.left)?1:0,r=(keys.KeyD||keys.ArrowRight||keys.right)?1:0;
+ var x=r-l,z=b-f;
+ if(driving){
+  var throttle=f-b,steer=r-l;carSpeed=BABYLON.Scalar.Clamp(carSpeed+throttle*18*dt,-8,32);if(!throttle)carSpeed*=Math.max(0,1-dt*.8);
+  car.rotation.y+=steer*1.5*dt*Math.min(1,Math.abs(carSpeed)/5)*(carSpeed<0?-1:1);
+  var nx=car.position.x+Math.sin(car.rotation.y)*carSpeed*dt,nz=car.position.z+Math.cos(car.rotation.y)*carSpeed*dt;
+  if(!blocked(nx,nz,1.6)){car.position.x=nx;car.position.z=nz;}else carSpeed=0;
+  car.metadata.wheels.forEach(function(w){w.rotation.x+=carSpeed*dt*1.8;});
+  player.position.copyFrom(car.position);player.rotation.y=car.rotation.y;
+  if(cockpit){camera.alpha=car.rotation.y+Math.PI;camera.beta=1.42;camera.radius=.32;camera.target.set(car.position.x,1.65,car.position.z);}
+  else{camera.target.set(car.position.x,1.2,car.position.z);camera.radius=9;}
+ }else{
+  if(x||z){var forward=new BABYLON.Vector3(Math.sin(camera.alpha),0,Math.cos(camera.alpha));var right=new BABYLON.Vector3(forward.z,0,-forward.x);var move=forward.scale(-z).add(right.scale(x));move.normalize();var nx2=player.position.x+move.x*7.5*dt,nz2=player.position.z+move.z*7.5*dt;
+   if(!blocked(nx2,nz2,.65)){player.position.x=nx2;player.position.z=nz2;}player.rotation.y=Math.atan2(move.x,move.z);yaw=player.rotation.y;
+  }
+  camera.target.set(player.position.x,1.35,player.position.z);camera.radius=cockpit?4.2:8.5;
+ }
+ if(!driving&&npc){var t=performance.now()/1800;npc.position.x=-8+Math.sin(t)*2;npc.position.z=16+Math.cos(t)*1.4;}
+ marker.rotation.y+=dt*.65;marker.position.y=.25+Math.sin(performance.now()/350)*.12;
+ var zone=Math.abs(player.position.x)<45&&Math.abs(player.position.z)<45?'MERKEZ ŞEHİR':Math.abs(player.position.x)>180||Math.abs(player.position.z)>180?'ŞEHİR ÇEVRESİ':'KENT BÖLGESİ';document.getElementById('district').textContent=zone;
+ if(Date.now()-lastSave>15000){lastSave=Date.now();saveLocal();}
 }
 function interact(){
- var p=player.getPosition(),np=npc.getPosition(),cp=car.getPosition();
- if(Math.hypot(p.x-cp.x,p.z-cp.z)<6){driving=!driving;document.getElementById('task').textContent=driving?'Araç modu: E ile in.':'Araçtan indin.';return;}
- if(Math.hypot(p.x-np.x,p.z-np.z)<7){document.getElementById('task').textContent='NPC: Merhaba! Kurye görevini kabul et. Altın işaretli teslimat noktasına git, sonra görevi tamamla.';return;}
- document.getElementById('task').textContent='Yakında etkileşim yok.';
+ var pos=driving?car.position:player.position;
+ if(!driving&&near(pos,car.position,4.5)){driving=true;carSpeed=0;car.position.copyFrom(player.position);car.position.x+=1.5;say('Lüks araca bindin. WASD ile sür, E ile in.');return;}
+ if(driving){driving=false;player.position.x=car.position.x+2.2;player.position.z=car.position.z;player.rotation.y=car.rotation.y;say('Araçtan indin.');return;}
+ if(near(pos,npc.position,4.5)){say('Şehir Rehberi: Hoş geldin! İlk görevin EN MOTORS galerisine gidip araçları keşfetmek.');jobStage=Math.max(jobStage,1);objective.textContent='Görev: EN MOTORS galerisine git (merkez meydanın doğusu).';return;}
+ if(near(pos,new BABYLON.Vector3(-25,0,0),11)){say('EN MARKET: Alışveriş sistemi hazırlanıyor.');return;}
+ if(near(pos,new BABYLON.Vector3(26,0,0),13)){say('EN MOTORS: Galeriye hoş geldin. Araç satın alma sistemi sonraki aşamada.');jobStage=2;objective.textContent='Görev tamamlandı: Galeriyi keşfettin. Yeni görevler yakında.';return;}
+ if(near(pos,new BABYLON.Vector3(0,0,42),7)){jobStage=3;objective.textContent='Görev tamamlandı: Şehir meydanına ulaştın.';say('Görev tamamlandı! Şehir keşif ödülü: 250 kredi (demo).');return;}
+ say('Yakında etkileşim kurulabilecek bir nokta yok.');
 }
-window.addEventListener('keydown',function(e){keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)interact();if(e.code==='KeyF'&&!e.repeat)interact();});
-window.addEventListener('keyup',function(e){keys[e.code]=false;});
-window.addEventListener('blur',function(){keys=Object.create(null);});
-document.querySelectorAll('#touch button[data-key]').forEach(function(btn){var k=btn.dataset.key;btn.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=true;});['pointerup','pointercancel','pointerleave'].forEach(function(ev){btn.addEventListener(ev,function(){keys[k]=false;});});});
-document.getElementById('job').onclick=function(){if(!sessionReady){document.getElementById('task').textContent='Görev için Back4App bağlantısı gerekli.';return;}var p=player.getPosition();if(Math.hypot(p.x,p.z-32)>7){document.getElementById('task').textContent='Önce altın işaretli teslimat noktasına git (0, 32).';return;}cloud('completeGameJob',{code:'courier'}).then(function(r){document.getElementById('task').textContent='Görev tamamlandı · +'+r.reward+' kredi';}).catch(function(e){document.getElementById('task').textContent=e.message||'Görev tamamlanamadı.';});};
-function refreshChat(){return cloud('getGameChat').then(function(rows){var el=document.getElementById('messages');el.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.textContent=r.name+': '+r.message;el.appendChild(d);});el.scrollTop=el.scrollHeight;}).catch(function(){});}
-document.getElementById('sendChat').onclick=function(){var input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg||!sessionReady)return;cloud('sendGameChat',{message:msg}).then(function(){input.value='';return refreshChat();}).catch(function(e){status(e.message||'Mesaj gönderilemedi');});};
-setInterval(function(){if(sessionReady)refreshChat();},7000);
-initBackend();try{build();}catch(e){loading.textContent='Oyun motoru başlatılamadı: '+e.message;console.error(e);}
+function toggleCamera(){cockpit=!cockpit;if(cockpit){camera.radius=driving?.32:4.2;say(driving?'Sürücü kamerası':'Yakın kamera');}else{camera.radius=driving?9:8.5;say('Üçüncü şahıs kamerası');}}
+function saveLocal(){try{localStorage.setItem('en-grp-save',JSON.stringify({x:player.position.x,z:player.position.z,carX:car.position.x,carZ:car.position.z,carYaw:car.rotation.y,jobStage:jobStage}));}catch(e){}}
+function loadLocal(){try{var s=JSON.parse(localStorage.getItem('en-grp-save')||'null');if(s){player.position.x=s.x||0;player.position.z=s.z||17;car.position.x=s.carX||8;car.position.z=s.carZ||16;car.rotation.y=s.carYaw||0;jobStage=s.jobStage||0;}}catch(e){}}
+function cloud(name,params){return Parse.Cloud.run(name,params||{});}
+function initBackend(){
+ if(!cfg||!window.Parse){setStatus('Motor: Babylon.js · Yerel kayıt');return;}
+ Parse.initialize(cfg.appId,cfg.javascriptKey);Parse.serverURL=cfg.serverURL;
+ Parse.User.currentAsync().then(function(u){return u||Parse.AnonymousUtils.logIn();}).then(function(u){playerId=u.id;sessionReady=true;return cloud('gameBootstrap');}).then(function(data){setStatus('Motor: Babylon.js · Sunucu bağlı');if(data&&data.profile)objective.textContent='Görev: '+(data.jobs||[]).map(function(j){return j.title;}).join(' / ');refreshChat();}).catch(function(){setStatus('Motor: Babylon.js · Çevrimdışı mod');});
+}
+function refreshChat(){if(!sessionReady)return;cloud('getGameChat').then(function(rows){var el=document.getElementById('messages');el.textContent='';rows.forEach(function(r){var d=document.createElement('div');d.textContent=r.name+': '+r.message;el.appendChild(d);});el.scrollTop=el.scrollHeight;}).catch(function(){});}
+function bind(){
+ window.addEventListener('keydown',function(e){keys[e.code]=true;if(e.code==='KeyE'&&!e.repeat)interact();if(e.code==='KeyC'&&!e.repeat)toggleCamera();});
+ window.addEventListener('keyup',function(e){keys[e.code]=false;});window.addEventListener('blur',function(){keys=Object.create(null);});
+ document.querySelectorAll('#touch button[data-key]').forEach(function(btn){var k=btn.dataset.key;btn.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=true;});['pointerup','pointercancel','pointerleave'].forEach(function(ev){btn.addEventListener(ev,function(){keys[k]=false;});});});
+ document.getElementById('interact').onclick=interact;document.getElementById('cameraMode').onclick=toggleCamera;document.getElementById('save').onclick=function(){saveLocal();say('Oyun ilerlemesi bu tarayıcıya kaydedildi.');};
+ document.getElementById('sendChat').onclick=function(){var input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg)return;if(!sessionReady){say('Çevrimiçi sohbet sunucusu şu anda bağlı değil.');return;}cloud('sendGameChat',{message:msg}).then(function(){input.value='';refreshChat();}).catch(function(){say('Mesaj gönderilemedi.');});};
+ setInterval(function(){if(sessionReady)refreshChat();},9000);
+}
+function start(){
+ if(!window.BABYLON){document.getElementById('loading').textContent='3D motor yüklenemedi. Sayfayı yenile.';setStatus('Motor yüklenemedi');return;}
+ engine=new BABYLON.Engine(canvas,true,{preserveDrawingBuffer:false,stencil:true,antialias:true});buildWorld();loadLocal();bind();initBackend();
+ engine.runRenderLoop(function(){if(scene)scene.render();});window.addEventListener('resize',function(){engine.resize();});
+ document.getElementById('loading').style.display='none';if(!sessionReady)setStatus('Motor: Babylon.js · Yerel kayıt');say('Şehre hoş geldin! Rehber NPC ile konuşmak için E tuşuna bas.');
+}
+try{start();}catch(e){console.error(e);document.getElementById('loading').textContent='Oyun başlatılamadı: '+e.message;setStatus('Başlatma hatası');}
 })();
 </script>
-</body></html>
+</body>
+</html>
