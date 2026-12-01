@@ -58,7 +58,8 @@ GitHub stores the source and serves the static page; it is not itself a realtime
 - `docs/` — design, architecture, asset and migration notes
 - `assets/` — asset documentation and provenance register
 - `playcanvas/` — legacy PlayCanvas scripts retained for reference; they are not loaded by the current page
-- `.github/workflows/pages.yml` — GitHub Pages deployment
+- `.github/workflows/browser-smoke.yml` — automated Chromium smoke test
+- GitHub Pages — deployed through the repository's configured Pages branch workflow
 
 ## Assets and licensing
 
