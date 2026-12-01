@@ -30,7 +30,7 @@ var engine,scene,camera,player,car,carRoot,npc,marker,driving=false,cockpit=fals
 var solids=[],shops=[],remotePlayers={},lastSave=0,sessionReady=false,playerId=null,cfg=window.EN_GAMING_RP_CONFIG,jobStage=0,toastTimer=null;
 function say(s){toastEl.textContent=s;toastEl.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.style.display='none';},3200);}
 function setStatus(s){statusEl.textContent=s;}
-function mat(name,color,rough,metal){var m=new BABYLON.PBRMaterial(name,scene);m.albedoColor=BABYLON.Color3.FromHexString(color);m.roughness=rough===undefined?.78:rough;m.metallic=metal||0;return m;}
+function mat(name,color,rough,metal){var m=new BABYLON.PBRMaterial(name,scene);m.albedoColor=BABYLON.Color3.FromHexString(color);m.roughness=rough===undefined ? 0.78 : rough;m.metallic=metal||0;return m;}
 function box(name,x,y,z,w,h,d,m){var o=BABYLON.MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);o.position.set(x,y,z);o.material=m;return o;}
 function makeLabel(text,x,y,z,w){var plane=BABYLON.MeshBuilder.CreatePlane('sign-'+text,{width:w||9,height:1.7},scene);plane.position.set(x,y,z);var tex=new BABYLON.DynamicTexture('signtex-'+text,{width:1024,height:192},scene,false);tex.hasAlpha=true;tex.drawText(text,30,130,'bold 82px Arial','#f4d28b','transparent',true);var sm=new BABYLON.StandardMaterial('signmat-'+text,scene);sm.diffuseTexture=tex;sm.emissiveColor=new BABYLON.Color3(.8,.65,.35);sm.disableLighting=true;plane.material=sm;return plane;}
 function addBuilding(name,x,z,w,d,h,color,sign){
@@ -131,7 +131,7 @@ function interact(){
  if(near(pos,new BABYLON.Vector3(0,0,42),7)){jobStage=3;objective.textContent='Görev tamamlandı: Şehir meydanına ulaştın.';say('Görev tamamlandı! Şehir keşif ödülü: 250 kredi (demo).');return;}
  say('Yakında etkileşim kurulabilecek bir nokta yok.');
 }
-function toggleCamera(){cockpit=!cockpit;if(cockpit){camera.radius=driving?.32:4.2;say(driving?'Sürücü kamerası':'Yakın kamera');}else{camera.radius=driving?9:8.5;say('Üçüncü şahıs kamerası');}}
+function toggleCamera(){cockpit=!cockpit;if(cockpit){camera.radius=driving ? 0.32 : 4.2;say(driving?'Sürücü kamerası':'Yakın kamera');}else{camera.radius=driving?9:8.5;say('Üçüncü şahıs kamerası');}}
 function saveLocal(){try{localStorage.setItem('en-grp-save',JSON.stringify({x:player.position.x,z:player.position.z,carX:car.position.x,carZ:car.position.z,carYaw:car.rotation.y,jobStage:jobStage}));}catch(e){}}
 function loadLocal(){try{var s=JSON.parse(localStorage.getItem('en-grp-save')||'null');if(s){player.position.x=s.x||0;player.position.z=s.z||17;car.position.x=s.carX||8;car.position.z=s.carZ||16;car.rotation.y=s.carYaw||0;jobStage=s.jobStage||0;}}catch(e){}}
 function cloud(name,params){return Parse.Cloud.run(name,params||{});}
