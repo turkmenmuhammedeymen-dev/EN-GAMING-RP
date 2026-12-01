@@ -2,7 +2,7 @@
 
 A browser-first 3D open-world roleplay prototype. The root game page is now a standalone **Babylon.js** application; it no longer requires the PlayCanvas editor or a local Node.js installation.
 
-> **Current implementation status:** the browser page procedurally creates a large grid-based city, roads, placeholder high-rise buildings, central services, a controllable character, a basic luxury-sedan-shaped vehicle, NPC guide, interaction points, a discovery objective, orbit camera, approximate cockpit camera, touch controls and local browser save. Back4App login/bootstrap/chat are optional integrations. This is still a prototype, not a finished realistic open-world game.
+> **Current implementation status:** the browser page procedurally creates a large grid-based city, roads, placeholder high-rise buildings, central services, a controllable character, a vehicle loader configured for a licensed detailed Executive Sedan GLB (with a simple fallback if remote loading fails), NPC guide, interaction points, a discovery objective, orbit camera, approximate cockpit camera, touch controls and local browser save. Back4App login/bootstrap/chat are optional integrations. This is still a prototype, not a finished realistic open-world game.
 
 ## Play in a browser
 
@@ -31,9 +31,9 @@ Open the GitHub Pages deployment after Pages is enabled for this repository. The
 
 ## Important limitations — not complete yet
 
-- The city, character and car are generated placeholder geometry. They are **not** production-quality purchased or scanned 3D assets.
+- The city and character still use procedural placeholder geometry. The vehicle code now attempts to load a separate detailed Executive Sedan GLB; its successful browser load is not yet verified, and a simple fallback remains if the remote model cannot be fetched.
 - The vehicle is not a full rigid-body simulation; suspension, tire grip, damage and realistic handling are not implemented.
-- The driver camera is an approximation, not a detailed modeled cockpit.
+- The driver camera is still an approximation. The selected sedan asset includes a detailed cabin, but the in-game camera fit and wheel steering still need browser verification.
 - Shops and dealership are interaction placeholders: there is no inventory, purchasing, economy or enterable interior system yet.
 - NPC behavior is a simple guide animation; there is no complete mission tree, pedestrian AI or traffic AI.
 - Local browser save is not cloud persistence. Online multiplayer synchronization is not currently implemented in this page.
@@ -62,7 +62,7 @@ GitHub stores the source and serves the static page; it is not itself a realtime
 
 ## Assets and licensing
 
-No third-party game assets are silently substituted. Production-grade vehicles, characters, buildings, interiors, street props, audio and environment assets still need to be selected, checked for licence compatibility, optimized and added. The current generated geometry is only a playable blockout.
+The vehicle loader references the creator-hosted Executive Sedan GLB by vinish.dev (CC BY 4.0; attribution below). The model is not bundled in the repository yet, and the browser test must confirm that the host permits loading. The city, characters, buildings, interiors, street props, audio and environment assets still need to be selected, licence-checked, optimized and integrated.
 
 ## Back4App safety
 
@@ -85,7 +85,8 @@ The App ID and JavaScript Key in the browser configuration are public client ide
 - [x] Add NPC guide, service interaction points and a discovery objective
 - [x] Add local browser save/load
 - [ ] Verify the new page in GitHub Pages and multiple browsers
-- [x] Load a licensed Executive Sedan GLB with separate wheel nodes and a detailed cabin (external asset host; CC BY 4.0 attribution included below)
+- [x] Add the loader for a licensed Executive Sedan GLB and register its CC BY 4.0 attribution
+- [ ] Verify remote GLB loading, model scale, wheel rotation and driver-camera fit in a real browser
 - [ ] Replace procedural placeholder buildings and city props with licensed detailed environment assets
 - [ ] Implement robust character/vehicle physics and traffic
 - [ ] Implement real shop inventories, dealership purchasing and economy
