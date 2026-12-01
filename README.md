@@ -35,6 +35,7 @@ docs/
   PLAYCANVAS_SETUP.md
   ASSET_CATALOG_AND_ACQUISITION.md
   PLAYCANVAS_WORLD_BUILD_PLAN.md
+  ROSEBUD_AI_BUILD_PROMPT.md
 assets/
   README.md
   manifest/
@@ -54,6 +55,7 @@ The existing city art is greybox/procedural placeholder geometry. Production bui
 
 - [Asset catalog, required categories, legal sources and licence rules](docs/ASSET_CATALOG_AND_ACQUISITION.md)
 - [PlayCanvas folder layout, import process and world assembly sequence](docs/PLAYCANVAS_WORLD_BUILD_PLAN.md)
+- [Rosebud AI master prompt and staged follow-up tasks](docs/ROSEBUD_AI_BUILD_PROMPT.md)
 - [Asset provenance register template](assets/README.md)
 
 The initial plan is free-first: Poly Haven and ambientCG for realistic PBR materials/props/HDRIs; Kenney and the PlayCanvas Asset Store for appropriate game-ready props and prototypes. Each individual asset must pass licence, scale, format, performance and visual-style checks. No paid purchases are authorized or required for the first playable slice.
