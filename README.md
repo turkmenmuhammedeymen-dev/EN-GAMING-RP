@@ -2,7 +2,7 @@
 
 A browser-first 3D open-world roleplay prototype. The root game page is now a standalone **Babylon.js** application; it no longer requires the PlayCanvas editor or a local Node.js installation.
 
-> **Current implementation status:** the browser page procedurally creates a large grid-based city, roads, placeholder high-rise buildings, central services, a controllable character, a vehicle loader configured for a licensed detailed Executive Sedan GLB (with a simple fallback if remote loading fails), NPC guide, interaction points, a discovery objective, orbit camera, approximate cockpit camera, touch controls and local browser save. Back4App login/bootstrap/chat are optional integrations. This is still a prototype, not a finished realistic open-world game.
+> **Current implementation status:** the browser page procedurally creates a large grid-based city, roads, placeholder high-rise buildings, central services, a controllable character, a vehicle loader configured for a licensed detailed Executive Sedan GLB plus limousine and luxury SUV display models at the dealership, NPC guide, interaction points, a discovery objective, orbit camera, approximate cockpit camera, touch controls and local browser save. Back4App login/bootstrap/chat are optional integrations. This is still a prototype, not a finished realistic open-world game.
 
 ## Play in a browser
 
@@ -31,7 +31,7 @@ Open the GitHub Pages deployment after Pages is enabled for this repository. The
 
 ## Important limitations — not complete yet
 
-- The city and character still use procedural placeholder geometry. The vehicle code now attempts to load a separate detailed Executive Sedan GLB; its successful browser load is not yet verified, and a simple fallback remains if the remote model cannot be fetched.
+- The city and character still use procedural placeholder geometry. The vehicle code attempts to load a detailed Executive Sedan plus two dealership display models (Luxury Limousine and Luxury SUV); their successful browser loads are not yet verified, and the player car keeps a simple fallback if the remote sedan cannot be fetched.
 - The vehicle is not a full rigid-body simulation; suspension, tire grip, damage and realistic handling are not implemented.
 - The driver camera is still an approximation. The selected sedan asset includes a detailed cabin, but the in-game camera fit and wheel steering still need browser verification.
 - Shops and dealership are interaction placeholders: there is no inventory, purchasing, economy or enterable interior system yet.
@@ -63,7 +63,7 @@ GitHub stores the source and serves the static page; it is not itself a realtime
 
 ## Assets and licensing
 
-The vehicle loader references the creator-hosted Executive Sedan GLB by vinish.dev (CC BY 4.0; attribution below). The model is not bundled in the repository yet, and the browser test must confirm that the host permits loading. The city, characters, buildings, interiors, street props, audio and environment assets still need to be selected, licence-checked, optimized and integrated.
+The vehicle loaders reference creator-hosted Executive Sedan, Luxury Limousine and Luxury SUV GLB files by vinish.dev (CC BY 4.0; attribution below). The models are not bundled in the repository yet, and browser tests must confirm that the host permits loading. The city, characters, buildings, interiors, street props, audio and environment assets still need to be selected, licence-checked, optimized and integrated.
 
 ## Back4App safety
 
@@ -86,8 +86,8 @@ The App ID and JavaScript Key in the browser configuration are public client ide
 - [x] Add NPC guide, service interaction points and a discovery objective
 - [x] Add local browser save/load
 - [ ] Verify the new page in GitHub Pages and multiple browsers
-- [x] Add the loader for a licensed Executive Sedan GLB and register its CC BY 4.0 attribution
-- [ ] Verify remote GLB loading, model scale, wheel rotation and driver-camera fit in a real browser
+- [x] Add loaders for the Executive Sedan, Luxury Limousine and Luxury SUV GLB assets and register CC BY 4.0 attribution
+- [ ] Verify remote GLB loading for all three vehicles, model scale, wheel rotation and driver-camera fit in a real browser
 - [ ] Replace procedural placeholder buildings and city props with licensed detailed environment assets
 - [ ] Implement robust character/vehicle physics and traffic
 - [ ] Implement real shop inventories, dealership purchasing and economy
@@ -97,7 +97,7 @@ The App ID and JavaScript Key in the browser configuration are public client ide
 
 ## Third-party asset credits
 
-- **Executive Sedan** by vinish.dev — https://vinish.dev/free-3d-models/realistic-cars/ — Creative Commons Attribution 4.0 (CC BY 4.0). The game loads `executive-sedan.glb` from the creator's public model host. The asset is an original, unbranded design; see the source page for model details and licence.
+- **Executive Sedan**, **Luxury Limousine** and **Luxury SUV** by vinish.dev — https://vinish.dev/free-3d-models/realistic-cars/ — Creative Commons Attribution 4.0 (CC BY 4.0). The game loads `executive-sedan.glb`, `luxury-limousine.glb` and `luxury-suv.glb` from the creator's public model host. These are original, unbranded designs; see the source page for model details and licence.
 
 ## License
 
