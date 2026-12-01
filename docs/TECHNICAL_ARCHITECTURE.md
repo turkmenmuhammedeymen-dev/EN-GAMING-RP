@@ -1,31 +1,31 @@
 # Technical Architecture
 
-## Product constraints
-EN GAMING RP targets browser play on desktop and Android. A large, realistic open world is an ambition, not a current capability. Start with a compact, streamed, performant vertical slice and expand only after profiling.
+## Current browser runtime
+The root `index.html` is a standalone Babylon.js browser application. It loads Babylon.js from the public CDN and creates the current procedural prototype in JavaScript. No PlayCanvas editor or local Node.js installation is required to open the page.
 
 ## Runtime layers
-1. **Presentation:** PlayCanvas scene, materials, lighting, UI and audio.
-2. **Gameplay:** player controller, interaction, vehicles, NPC behaviours and mission/roleplay systems.
-3. **World:** districts, roads, interiors, spawn points, streaming cells and environment state.
-4. **Networking (future):** authoritative game server; clients send input intent, not trusted world outcomes.
-5. **Persistence (future):** server-side profiles, character state and economy records with validation and backups.
-6. **Operations:** telemetry with privacy minimization, moderation/reporting, rate limiting and deployment monitoring.
+1. **Presentation:** Babylon.js scene, PBR-style placeholder materials, lighting, browser HUD and touch controls.
+2. **Gameplay prototype:** keyboard/touch character movement, approximate building-boundary checks, arcade sedan movement, NPC guide interaction and a discovery objective.
+3. **World prototype:** procedurally generated road grid, building blocks and named service locations. The current world is not streamed and does not contain production asset packs or enterable interiors.
+4. **Optional services:** Back4App Parse anonymous session/bootstrap and chat calls. These require deployed Cloud Code and working configuration.
+5. **Persistence:** current browser save uses localStorage. It is local to that browser/device; it is not cloud character persistence.
+6. **Networking:** authoritative multiplayer is not implemented in the current Babylon page. GitHub Pages is static hosting, not a realtime game server.
 
 ## Client/server trust boundary
 The browser client is untrusted. Never place secrets in client scripts. When multiplayer is introduced, the server must validate movement limits, interactions, inventory/economy changes, ownership and session identity. Do not let a client decide authoritative currency, inventory, or other players' state.
 
 ## World strategy
-- Build a small greybox district first.
+- Replace the current generated blockout with licensed modular city assets.
 - Divide the city into spatial cells and load/unload distant content.
-- Use instancing, level-of-detail, baked/static lighting where appropriate, texture atlases and sensible collision meshes.
+- Use instancing, level-of-detail, baked/static lighting where appropriate, texture atlases and optimized collision meshes.
 - Keep interiors separate from the outdoor scene where possible.
-- Profile on a mid-range Android device before increasing density.
+- Profile on real mid-range Android devices before increasing density.
 
-## Performance budgets (initial targets, to be measured)
+## Performance budgets (targets, not verified)
 - Aim for responsive 30 FPS on supported mid-range mobile devices before adding visual complexity.
 - Keep initial download small; load optional district assets progressively.
 - Avoid excessive real-time lights, transparent materials, physics bodies and draw calls.
-- Treat these as targets, not verified performance claims.
+- No performance result is claimed until tested on target devices.
 
 ## Security and privacy
 - No API keys or credentials in repository files.
