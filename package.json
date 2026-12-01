@@ -1,0 +1,12 @@
+{
+  "name": "en-gaming-rp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Browser-based open-world roleplay prototype",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
