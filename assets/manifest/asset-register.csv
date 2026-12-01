@@ -1,1 +1,2 @@
 asset_id,asset_name,category,creator,source_url,license,attribution_required,download_date,file_name,format,file_size_mb,texture_resolution,playcanvas_imported,scene_tested,notes
+executive-sedan.glb,vehicle,vinish.dev,CC BY 4.0,external:https://models.vinish.dev/realistic-cars/executive-sedan.glb,loaded by Babylon.js at runtime
