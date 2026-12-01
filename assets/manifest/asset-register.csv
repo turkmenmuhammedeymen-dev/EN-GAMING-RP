@@ -1,2 +1,4 @@
 asset_id,asset_name,category,creator,source_url,license,attribution_required,download_date,file_name,format,file_size_mb,texture_resolution,playcanvas_imported,scene_tested,notes
 executive-sedan,Executive Sedan,vehicle,vinish.dev,https://vinish.dev/free-3d-models/realistic-cars/,CC BY 4.0,yes,2026-12-01,executive-sedan.glb,GLB,3.6,,no,no,Loaded from creator-hosted URL at runtime; detailed interior; separate wheel nodes
+luxury-limousine,Luxury Limousine,vehicle,vinish.dev,https://vinish.dev/free-3d-models/realistic-cars/,CC BY 4.0,yes,2026-12-01,luxury-limousine.glb,GLB,3.9,,no,no,Dealership display model; external runtime URL; 151956 triangles
+luxury-suv,Luxury SUV,vehicle,vinish.dev,https://vinish.dev/free-3d-models/realistic-cars/,CC BY 4.0,yes,2026-12-01,luxury-suv.glb,GLB,4.3,,no,no,Dealership display model; external runtime URL; 157159 triangles
