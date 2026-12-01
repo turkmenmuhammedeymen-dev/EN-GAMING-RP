@@ -12,5 +12,6 @@ test('world boots and loads the licensed executive sedan model', async ({ page }
   const size = await canvas.evaluate(el => ({ width: el.width, height: el.height }));
   expect(size.width).toBeGreaterThan(100);
   expect(size.height).toBeGreaterThan(100);
+  await expect.poll(async () => page.evaluate(() => window.__EN_GAMING_RP_SHOWROOM_LOADED?.length || 0), { timeout: 60000 }).toBe(2);
   expect(errors).toEqual([]);
 });
