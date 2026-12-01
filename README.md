@@ -85,12 +85,17 @@ The App ID and JavaScript Key in the browser configuration are public client ide
 - [x] Add NPC guide, service interaction points and a discovery objective
 - [x] Add local browser save/load
 - [ ] Verify the new page in GitHub Pages and multiple browsers
-- [ ] Add licensed production 3D assets and detailed interiors
+- [x] Load a licensed Executive Sedan GLB with separate wheel nodes and a detailed cabin (external asset host; CC BY 4.0 attribution included below)
+- [ ] Replace procedural placeholder buildings and city props with licensed detailed environment assets
 - [ ] Implement robust character/vehicle physics and traffic
 - [ ] Implement real shop inventories, dealership purchasing and economy
 - [ ] Implement full NPC dialogue, missions and pedestrian AI
 - [ ] Implement hosted authoritative multiplayer and cloud persistence
 - [ ] Test performance on real desktop and mobile devices
+
+## Third-party asset credits
+
+- **Executive Sedan** by vinish.dev — https://vinish.dev/free-3d-models/realistic-cars/ — Creative Commons Attribution 4.0 (CC BY 4.0). The game loads `executive-sedan.glb` from the creator's public model host. The asset is an original, unbranded design; see the source page for model details and licence.
 
 ## License
 
