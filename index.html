@@ -27,7 +27,7 @@
 (function(){
 'use strict';
 var canvas=document.getElementById('renderCanvas'),statusEl=document.getElementById('status'),objective=document.getElementById('objective'),toastEl=document.getElementById('toast');
-var engine,scene,camera,player,car,carRoot,npc,marker,driving=false,cockpit=false,keys=Object.create(null),yaw=0,carSpeed=0;
+var engine,scene,camera,player,car,carRoot,npc,marker,shadowGen,driving=false,cockpit=false,keys=Object.create(null),yaw=0,carSpeed=0;
 var solids=[],shops=[],remotePlayers={},showroomVehicles=[],lastSave=0,sessionReady=false,playerId=null,cfg=window.EN_GAMING_RP_CONFIG,jobStage=0,toastTimer=null;window.__EN_GAMING_RP_SHOWROOM_LOADED=[];
 function say(s){toastEl.textContent=s;toastEl.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.style.display='none';},3200);}
 function setStatus(s){statusEl.textContent=s;}
@@ -61,6 +61,7 @@ function makeCar(){
   });
   if(!nodes.some(function(o){return o.name==='Body';})||carRoot.metadata.wheels.length!==4)throw new Error('GLB model parts were not found as expected');
   carRoot.metadata.loaded=true;
+  if(shadowGen)carRoot.getChildMeshes().forEach(function(mesh){shadowGen.addShadowCaster(mesh);});
   setStatus('Motor: Executive Sedan 3D modeli yüklendi');
  }).catch(function(err){console.warn('Executive Sedan GLB yüklenemedi:',err);buildFallbackCar();setStatus('Motor: 3D model erişilemedi · yedek araç');});
 }
@@ -84,7 +85,7 @@ function buildWorld(){
  scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(.48,.68,.84,1);scene.collisionsEnabled=true;
  var hemi=new BABYLON.HemisphericLight('sky-light',new BABYLON.Vector3(0,1,0),scene);hemi.intensity=.85;
  var sun=new BABYLON.DirectionalLight('sun',new BABYLON.Vector3(-.45,-1,.3),scene);sun.position=new BABYLON.Vector3(80,130,-60);sun.intensity=1.25;
- var shadows=new BABYLON.ShadowGenerator(1024,sun);shadows.useBlurExponentialShadowMap=true;shadows.blurKernel=24;
+ shadowGen=new BABYLON.ShadowGenerator(1024,sun);shadowGen.useBlurExponentialShadowMap=true;shadowGen.blurKernel=24;
  var ground=BABYLON.MeshBuilder.CreateGround('city-ground',{width:620,height:620,subdivisions:2},scene);ground.material=mat('grass','#596b59',.98,0);ground.checkCollisions=true;
  var asphalt=mat('asphalt','#20252b',.94,0),line=mat('road-marking','#e5dfc9',.8,0),sidewalk=mat('sidewalk','#858b8e',.95,0);
  for(var i=-5;i<=5;i++){var road1=box('avenue-x',0,.015,i*52,620,.04,14,asphalt);var road2=box('avenue-z',i*52,.016,0,14,.04,620,asphalt);road1.isPickable=false;road2.isPickable=false;
@@ -114,7 +115,8 @@ function buildWorld(){
  marker=BABYLON.MeshBuilder.CreateCylinder('mission-marker',{diameter:3,height:.18,tessellation:32},scene);marker.position.set(0,.2,42);marker.material=mat('mission-gold','#e6b84f',.25,.35);marker.material.emissiveColor=new BABYLON.Color3(.45,.25,.02);
  var ring=BABYLON.MeshBuilder.CreateTorus('mission-ring',{diameter:4.3,thickness:.14},scene);ring.position.set(0,.5,42);ring.material=marker.material;
  camera=new BABYLON.ArcRotateCamera('follow-camera',Math.PI,1.12,10,new BABYLON.Vector3(0,1,17),scene);camera.lowerRadiusLimit=3;camera.upperRadiusLimit=24;camera.lowerBetaLimit=.25;camera.upperBetaLimit=1.48;camera.attachControl(canvas,true);camera.wheelPrecision=45;camera.panningSensibility=0;camera.inputs.attached.pointers.buttons=[0,1,2];
- shadows.addShadowCaster(player.getChildMeshes()[0]);shadows.addShadowCaster(car.getChildMeshes()[0]);
+ player.getChildMeshes().forEach(function(mesh){shadowGen.addShadowCaster(mesh);});
+ car.getChildMeshes().forEach(function(mesh){shadowGen.addShadowCaster(mesh);});
  scene.onBeforeRenderObservable.add(update);
 }
 function blocked(x,z,r){return solids.some(function(b){return Math.abs(x-b.x)<b.hx+r&&Math.abs(z-b.z)<b.hz+r;});}
